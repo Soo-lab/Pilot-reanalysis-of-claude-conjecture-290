@@ -1,0 +1,39 @@
+=== start 2026-12-20T15:50:38Z
+reads_per_run: 10000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+--- SRR13594944 (anchor4a, tumor) 2026-12-20T15:50:38Z
+    retrieved 10000000 reads
+    done: , 
+    disk free: 17Gi
+--- SRR13594946 (anchor4b, tumor) 2026-12-20T16:19:22Z
+=== start 2026-12-20T16:21:30Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+--- SRR13594944 (anchor4a, tumor) 2026-12-20T16:21:30Z
+    retrieved 8000000 reads
+    done: 4.0K, 	Overall alignment rate: 0.00%
+    disk free: 17Gi
+--- SRR13594946 (anchor4b, tumor) 2026-12-20T16:32:02Z
+=== start 2026-12-20T16:33:38Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+--- SRR13594944 (anchor4a, tumor) 2026-12-20T16:33:38Z
+    attempt 1 for SRR13594944_1.fq.gz gave 102415 reads, retrying
+    retrieved mate1=8000000 mate2=8000000 reads (1.2G)
+    done: 240M, 	Overall alignment rate: 97.17%
+    disk free: 19Gi
+--- SRR13594946 (anchor4b, tumor) 2026-12-20T17:03:05Z
+    attempt 1 for SRR13594946_2.fq.gz gave 121702 reads, retrying
+    retrieved mate1=8000000 mate2=8000000 reads (1.2G)
+    done: 240M, 	Overall alignment rate: 97.74%
+    disk free: 18Gi
+--- SRR36390743 (anchor4c, tumor) 2026-12-20T17:26:03Z

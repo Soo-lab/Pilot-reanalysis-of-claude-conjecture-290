@@ -1,0 +1,6 @@
+date:      2026-12-20T15:24:17Z
+os:        Darwin 25.6.0 arm64
+cpu:       Apple M3 Pro (12 cores)
+ram_gb:    36
+disk_free: 21Gi free of 460Gi (96% used)
+conda:     conda 24.5.0

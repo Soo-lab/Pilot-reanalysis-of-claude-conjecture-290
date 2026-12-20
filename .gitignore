@@ -1,0 +1,7 @@
+data/
+*.bam
+*.bai
+*.fastq*
+*.sra
+*.vcf.gz*
+.DS_Store

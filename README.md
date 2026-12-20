@@ -1,0 +1,21 @@
+# Pilot re-analysis of Claude Conjecture #290
+
+Claim under test (https://conjectures.claude.com/c/290): public samples labeled
+"MC38" (mouse colon cancer line) derive from at least four unrelated tumors
+(A, B, C and a rare "fourth tumor" with Apc nonsense mutations).
+
+This is a small teaching pilot (~8-10 public RNA-seq runs, subsampled reads).
+Results are suggestive, not proof.
+
+## Layout
+- `scripts/` numbered pipeline steps (`00_`, `01_`, ...)
+- `logs/`    tool versions, genome build, parameters, thresholds per stage
+- `results/` tables, `figures/`, and `summary.md`
+- `data/`    downloads (git-ignored)
+- `envs/environment.yml` pinned conda environment
+- `GLOSSARY.md` running glossary
+
+## Stages
+0 Setup · 1 Concepts · 2 Samples · 3 Alignment · 4 Variant calling + filters ·
+5 Hotspots (Kras/Trp53/Apc) · 6 Similarity heatmap · 7 Negative control ·
+8 Adversarial checks

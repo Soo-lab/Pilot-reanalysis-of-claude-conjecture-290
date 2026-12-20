@@ -1,0 +1,18 @@
+# Pinned environment for the MC38 pilot. Create with:
+#   conda env create -f envs/environment.yml
+name: mc38-pilot
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - sra-tools=3.4.1      # download reads from SRA
+  - fastp=1.4.0          # read QC / adapter trimming
+  - hisat2=2.2.1         # splice-aware aligner (fits in RAM; STAR needs ~32 GB)
+  - samtools=1.25
+  - bcftools=1.25        # variant calling
+  - htslib=1.25
+  - pandas=2.2.3
+  - numpy=2.1.3
+  - scipy=1.14.1
+  - matplotlib=3.9.2
+  - seaborn=0.13.2
+  - pysam=0.24.1

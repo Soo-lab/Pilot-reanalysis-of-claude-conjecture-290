@@ -1,0 +1,13 @@
+2026-12-20 DECISION aligner=HISAT2 2.2.1 (not STAR: STAR index needs ~32 GB RAM / ~30 GB disk). Approved by user.
+2026-12-20 DECISION reads_per_run=10M pairs; stream one run at a time; delete FASTQ after alignment, keep BAM only. Reason: 21 GB free disk. Approved by user.
+2026-12-20 DECISION genome=GRCm39 (matches conjecture). Approved downloads: conda env (~1.5 GB) + HISAT2 GRCm39 index (~4 GB).
+2026-12-20 FIX env pins: sra-tools 3.1.1 not built for osx-arm64; repinned to native arm64 builds (sra-tools 3.4.1, fastp 1.4.0, samtools/bcftools/htslib 1.25, pysam 0.24.1).
+2026-12-20 Genome GRCm39 downloaded, Ensembl release 113, primary assembly, md5 9abe776b097e85b1fc7208779653ccdf.
+2026-12-20 DECISION samples: 10 runs in data/meta/samples.tsv (4 fourth-tumor anchors as tumor tissue, 6 cultured-cell comparators from 6 independent labs 2017-2023). Approved by user.
+2026-12-20 DECISION skip blood runs of PRJNA1378553: blood is matched-normal (germline only), uninformative for tumor grouping; no matched normal exists for the 6 comparators, so germline filtering will use a population database (Stage 4). Decision delegated to Claude by user.
+2026-12-20 Index built OK in 9 min (logs/01_index_build.log). Deleted GRCm39.fa.gz to save 769 MB; md5 + URL retained in data/ref/SOURCE.txt, plain GRCm39.fa kept for variant calling.
+2026-12-20 BUG+FIX hisat2 cannot read .gz in this sandbox: it mkfifos in /tmp ("mkfifo(/tmp/NNN.inpipe1) failed"); --temp-directory is ignored. Fix: fastp writes uncompressed FASTQ, hisat2 reads plain. Verified on 10k read pairs of SRR13594944: 95.83% overall alignment rate.
+2026-12-20 BUG+FIX pipeline reported "done:" for a sample that produced no CRAM. Added explicit empty-CRAM check -> FAIL, and hisat2 stderr now captured per sample in logs/align/<run>.hisat2.err.
+2026-12-20 DECISION reads_per_run lowered 10M -> 8M pairs to cap peak disk at ~6 GB/sample (uncompressed intermediates). Still ample depth for variants in expressed genes.
+2026-12-20 BUG+FIX sample dropped silently: 8M reads downloaded for mate1 but fastp reported 0 reads -> 4 KB CRAM, 0.00% alignment. Cause: mate2 stream empty/short while only mate1 was checked; fastp in paired mode then yields zero pairs. Fix: fetch() retries each mate up to 3x, both mates must be >=1M reads AND equal in count, plus an explicit post-fastp emptiness check. All three conditions now FAIL loudly.
+2026-12-20 Gene coordinates from Ensembl REST (GRCm39, release 113) saved to data/meta/genes.tsv.
