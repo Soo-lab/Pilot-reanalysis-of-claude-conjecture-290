@@ -7,3 +7,12 @@ Ptpn11  5:121268596-121329496: 0 variant sites pass filters
 Rpa1    11:75188992-75239455: 1 variant sites pass filters
 wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/hotspots.tsv (3 variants)
 GT key: 0/0 = reference (no mutation), 0/1 = one copy mutated, 1/1 = both copies. AD = reads supporting reference,alternate.
+=== start 2026-12-21T21:14:02Z
+samples: 16 -> tum_2020, mc38_2018, mc38_2023c, mc38_2020, sib_2020, mc38_2020b, mc38_2021, anchor4a, anchor4b, mc38_2022, mc38_2023b, mc38_2023, anchor4d, anchor4c, mc38_2019, tum_2019
+Kras    6:145162263-145197202: 0 variant sites pass filters
+Trp53   11:69469669-69482701: 4 variant sites pass filters
+Apc     18:34353942-34455605: 0 variant sites pass filters
+Ptpn11  5:121268596-121329496: 0 variant sites pass filters
+Rpa1    11:75188992-75239455: 2 variant sites pass filters
+wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/hotspots.tsv (6 variants)
+GT key: 0/0 = reference (no mutation), 0/1 = one copy mutated, 1/1 = both copies. AD = reads supporting reference,alternate.

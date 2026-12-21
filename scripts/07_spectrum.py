@@ -24,10 +24,13 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent.parent
 VCF = ROOT / "results/variants/somatic.vcf.gz"
 GROUPS = {   # assigned from the Stage 6 heatmap, not from the spectrum itself
-    "anchors (4)":     ["anchor4a", "anchor4b", "anchor4c", "anchor4d"],
-    "comparators (5)": ["mc38_2018", "mc38_2019", "mc38_2021", "mc38_2022", "mc38_2023"],
-    "mc38_2020 (1)":   ["mc38_2020"],
+    "Group A: anchors (4)":   ["anchor4a", "anchor4b", "anchor4c", "anchor4d"],
+    "Group B: majority (7)":  ["mc38_2018", "mc38_2019", "mc38_2021", "mc38_2022",
+                               "mc38_2023", "tum_2019", "tum_2020"],
+    "Group C: 2020 line (3)": ["mc38_2020", "sib_2020", "mc38_2020b"],
 }
+# mc38_2023b and mc38_2023c are excluded: only 9 and 5 variants passed filtering
+# in them, too few to compute a spectrum from. See results/summary.md.
 COMP = {"G": "C", "A": "T", "C": "C", "T": "T"}
 FLIP = {"A": "T", "C": "G", "G": "C", "T": "A"}
 CLASSES = ["C>A", "C>G", "C>T", "T>A", "T>C", "T>G"]

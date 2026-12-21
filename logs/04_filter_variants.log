@@ -1,12 +1,12 @@
-=== start 2026-12-21T00:23:27Z
+=== start 2026-12-21T21:13:32Z
 bcftools: bcftools 1.25
 THRESHOLDS min_qual=30 min_alt_reads=4 min_vaf=0.20 min_depth_all_samples=8
 germline:  Ensembl 113 mouse variation (local, GRCm39): data/ref/mus_musculus.vcf.gz
-input sites: 434090
-after quality+depth: 2824
-after RNA-edit removal: 2371 (dropped 453 A>G/T>C sites)
-querying germline catalogue for 2371 positions (remote, GRCm39)
+input sites: 645104
+after quality+depth: 1525
+after RNA-edit removal: 1215 (dropped 310 A>G/T>C sites)
+querying germline catalogue for 1215 positions (local catalogue, GRCm39)
 OMP: Warning #179: Function Can't set size of /tmp file failed:
-germline sites matched in MGP: 174
-FINAL somatic candidate sites: 2222
-=== end 2026-12-21T00:23:28Z
+germline sites matched in MGP: 301
+FINAL somatic candidate sites: 928
+=== end 2026-12-21T21:13:34Z

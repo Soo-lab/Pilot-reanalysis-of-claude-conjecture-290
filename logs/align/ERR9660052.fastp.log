@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>FlowCell1
+TTTTTTTTTTAATGATACGGCGACCACCGAGATCTACAC
+
+Detecting adapter sequence for read2...
+>FlowCell1
+TTTTTTTTTTAATGATACGGCGACCACCGAGATCTACAC
+
+Read1 before filtering:
+total reads: 8000000
+total bases: 344000000
+Q20 bases: 331807305(96.4556%)
+Q30 bases: 325584893(94.6468%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 8000000
+total bases: 344000000
+Q20 bases: 323865699(94.147%)
+Q30 bases: 316428939(91.9852%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 7790342
+total bases: 331258530
+Q20 bases: 320705176(96.8142%)
+Q30 bases: 314947836(95.0761%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 7790342
+total bases: 331795061
+Q20 bases: 317237311(95.6124%)
+Q30 bases: 310632872(93.6219%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 15580684
+reads failed due to low quality: 416632
+reads failed due to too many N: 2684
+reads failed due to too short: 0
+reads failed due to adapter dimer: 0
+reads with adapter trimmed: 964389
+bases trimmed due to adapters: 7709828
+
+Duplication rate: 7.30471%
+
+Insert size peak (evaluated by paired-end reads): 55
+
+JSON report: logs/align/ERR9660052.fastp.json
+HTML report: logs/align/ERR9660052.fastp.html
+
+fastp -i data/fastq/ERR9660052_1.fq -I data/fastq/ERR9660052_2.fq -o data/fastq/ERR9660052_1.t.fq -O data/fastq/ERR9660052_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/ERR9660052.fastp.json -h logs/align/ERR9660052.fastp.html 
+fastp v1.4.0, time used: 5 seconds

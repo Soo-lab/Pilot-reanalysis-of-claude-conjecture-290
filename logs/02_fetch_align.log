@@ -119,3 +119,77 @@ skip SRR12885017 (CRAM exists)
 skip SRR15859466 (CRAM exists)
 skip SRR25692654 (CRAM exists)
 === end 2026-12-20T22:05:15Z
+=== start 2026-12-21T03:25:02Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+skip SRR36390741 (CRAM exists)
+skip SRR8558688 (CRAM exists)
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+--- SRR11171671 (sib_2020, cells) 2026-12-21T03:25:02Z
+FAIL SRR11171671: read counts mate1=8000000 mate2=4648538 (need >=1M and equal)
+--- SRR9056977 (tum_2019, tumor) 2026-12-21T07:35:18Z
+FAIL SRR9056977: read counts mate1=2248411 mate2=0 (need >=1M and equal)
+--- DRR231103 (tum_2020, tumor) 2026-12-21T10:46:49Z
+FAIL DRR231103: read counts mate1=5074113 mate2=3233584 (need >=1M and equal)
+--- SRR12464731 (mc38_2020b, cells) 2026-12-21T11:43:07Z
+FAIL SRR12464731: read counts mate1=0 mate2=1448621 (need >=1M and equal)
+--- SRR20089842 (mc38_2023b, cells) 2026-12-21T13:49:42Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=1 reads_to_aligner=7970665
+    done: 128M, 	Overall alignment rate: 98.18%
+    disk free: 26Gi
+--- ERR9660052 (mc38_2023c, cells) 2026-12-21T14:17:41Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.943484 reads_to_aligner=7790342
+    done: 208M, 	Overall alignment rate: 91.27%
+    disk free: 25Gi
+=== end 2026-12-21T14:33:30Z
+=== start 2026-12-21T14:34:19Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+skip SRR36390741 (CRAM exists)
+skip SRR8558688 (CRAM exists)
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+--- SRR11171671 (sib_2020, cells) 2026-12-21T14:34:19Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.933001 reads_to_aligner=7768364
+    done: 432M, 	Overall alignment rate: 96.53%
+    disk free: 24Gi
+--- SRR9056977 (tum_2019, tumor) 2026-12-21T15:06:19Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.953855 reads_to_aligner=7478041
+    done: 176M, 	Overall alignment rate: 96.76%
+    disk free: 24Gi
+--- DRR231103 (tum_2020, tumor) 2026-12-21T15:58:01Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.971175 reads_to_aligner=7972719
+    done: 384M, 	Overall alignment rate: 98.76%
+    disk free: 23Gi
+--- SRR12464731 (mc38_2020b, cells) 2026-12-21T16:25:29Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.939046 reads_to_aligner=7855099
+    done: 288M, 	Overall alignment rate: 95.33%
+    disk free: 22Gi
+skip SRR20089842 (CRAM exists)
+skip ERR9660052 (CRAM exists)
+=== end 2026-12-21T16:56:37Z

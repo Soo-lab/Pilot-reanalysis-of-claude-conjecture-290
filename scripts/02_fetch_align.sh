@@ -17,6 +17,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 N_READS="${1:-8000000}"
 N_LINES=$(( N_READS * 4 ))          # FASTQ = 4 lines per read
+MIN_READS=3000000                   # floor: below this a sample is too shallow to compare
 REF_FA=data/ref/GRCm39.fa
 REF_IDX=data/ref/GRCm39
 THREADS=8
@@ -52,7 +53,9 @@ while IFS=$'\t' read -r run study year label type note; do
   # We grab a fixed number of BYTES, then take the first N reads from them, so a
   # short final chunk is harmless: we only ever read the head of the file.
   CHUNK=100000000                      # 100 MB per request
-  TARGET=$(( 1200000000 ))             # ~1.2 GB of gzip holds well over 8M reads
+  TARGET=$(( 3000000000 ))             # upper bound only; we stop as soon as we have
+                                       # N_READS. Mate 2 compresses worse than mate 1,
+                                       # so a fixed byte budget silently short-changes it.
   fetch() {   # fetch <url> <outfile.gz>  -> prints reads obtained
     local url="$1" out="$2" off=0 end rc tmp="$2.chunk"
     : > "$out"
@@ -80,10 +83,22 @@ while IFS=$'\t' read -r run study year label type note; do
   G2=0
   if [ -n "${U2:-}" ]; then G2=$(fetch "$U2" data/fastq/${run}_2.fq.gz); fi
 
-  # Both mates must be present and the SAME length, or fastp silently yields
-  # zero pairs and the sample vanishes from the analysis.
-  if [ "$G1" -lt 1000000 ] || { [ -n "${U2:-}" ] && [ "$G2" != "$G1" ]; }; then
-    echo "FAIL $run: read counts mate1=$G1 mate2=$G2 (need >=1M and equal)" | tee -a "$MAIN_LOG"
+  # Mates must end up the SAME length or fastp silently yields zero pairs and the
+  # sample vanishes. If one mate came up short (slow link, server cut us off),
+  # trim BOTH to their common length rather than throwing the sample away: the
+  # two files are in the same read order, so the first G reads still pair up.
+  if [ -n "${U2:-}" ] && [ "$G1" -ne "$G2" ]; then
+    G=$(( G1 < G2 ? G1 : G2 ))
+    if [ "$G" -ge "$MIN_READS" ]; then
+      head -n $(( G * 4 )) data/fastq/${run}_1.fq > data/fastq/${run}_1.tmp && mv data/fastq/${run}_1.tmp data/fastq/${run}_1.fq
+      head -n $(( G * 4 )) data/fastq/${run}_2.fq > data/fastq/${run}_2.tmp && mv data/fastq/${run}_2.tmp data/fastq/${run}_2.fq
+      echo "    mates differed ($G1 vs $G2); trimmed both to $G reads" | tee -a "$MAIN_LOG"
+      G1=$G; G2=$G
+    fi
+  fi
+
+  if [ "$G1" -lt "$MIN_READS" ] || { [ -n "${U2:-}" ] && [ "$G2" != "$G1" ]; }; then
+    echo "FAIL $run: read counts mate1=$G1 mate2=$G2 (need >=$MIN_READS and equal)" | tee -a "$MAIN_LOG"
     rm -f data/fastq/${run}_*.fq data/fastq/${run}_*.fq.gz; continue
   fi
   echo "    retrieved mate1=$G1 mate2=$G2 reads" | tee -a "$MAIN_LOG"
@@ -124,7 +139,7 @@ while IFS=$'\t' read -r run study year label type note; do
   # truncated stream) aligns at a fine-looking RATE but on almost no reads.
   # A rate without a denominator is meaningless, so check the denominator.
   ALN=$(grep -oE "Total (pairs|reads):[[:space:]]+[0-9]+" logs/align/${run}.hisat2.txt | grep -oE "[0-9]+$" || echo 0)
-  if [ "${ALN:-0}" -lt 2000000 ]; then
+  if [ "${ALN:-0}" -lt $(( MIN_READS - 500000 )) ]; then
     echo "FAIL $run: only $ALN read pairs/reads reached the aligner (expected ~$N_READS)" | tee -a "$MAIN_LOG"
     rm -f "$CRAM" "$CRAM".crai; continue
   fi

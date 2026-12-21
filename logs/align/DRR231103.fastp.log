@@ -1,0 +1,52 @@
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+
+Read1 before filtering:
+total reads: 8000000
+total bases: 798678582
+Q20 bases: 790160748(98.9335%)
+Q30 bases: 783243743(98.0675%)
+Q40 bases: 587303932(73.5345%)
+
+Read2 before filtering:
+total reads: 8000000
+total bases: 798270257
+Q20 bases: 777385047(97.3837%)
+Q30 bases: 765418526(95.8846%)
+Q40 bases: 535374976(67.0669%)
+
+Read1 after filtering:
+total reads: 7972719
+total bases: 796020344
+Q20 bases: 787754491(98.9616%)
+Q30 bases: 780881900(98.0982%)
+Q40 bases: 585650888(73.5724%)
+
+Read2 after filtering:
+total reads: 7972719
+total bases: 795556669
+Q20 bases: 776612449(97.6187%)
+Q30 bases: 764818483(96.1363%)
+Q40 bases: 535071848(67.2575%)
+
+Filtering result:
+reads passed filter: 15945438
+reads failed due to low quality: 45760
+reads failed due to too many N: 8802
+reads failed due to too short: 0
+reads failed due to adapter dimer: 0
+reads with adapter trimmed: 15046
+bases trimmed due to adapters: 225842
+
+Duplication rate: 14.8333%
+
+Insert size peak (evaluated by paired-end reads): 130
+
+JSON report: logs/align/DRR231103.fastp.json
+HTML report: logs/align/DRR231103.fastp.html
+
+fastp -i data/fastq/DRR231103_1.fq -I data/fastq/DRR231103_2.fq -o data/fastq/DRR231103_1.t.fq -O data/fastq/DRR231103_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/DRR231103.fastp.json -h logs/align/DRR231103.fastp.html 
+fastp v1.4.0, time used: 22 seconds

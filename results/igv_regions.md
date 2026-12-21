@@ -17,8 +17,7 @@ _driver; conjecture says each group has a different Kras or Trp53 mutation_
 
 _driver; same_
 
-- `11:69479968-69480088` — G>T at 11:69480028
-- `11:69480353-69480473` — G>T at 11:69480413
+- no variants survived filtering in this gene
 
 ## Apc  (`18:34353942-34455605`)
 
@@ -36,4 +35,4 @@ _SHP2 G503V reported in group A_
 
 _the single marker shared across groups; conjecture calls it probably an RNA-editing artifact_
 
-- `11:75205637-75205757` — G>A at 11:75205697
+- no variants survived filtering in this gene
