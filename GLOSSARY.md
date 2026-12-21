@@ -26,3 +26,5 @@ Terms get added as we meet them. Definitions written by me after each check ques
 | VAF (variant allele fraction) | Of the reads covering a position, the share carrying the mutation. Low VAF can mean few tumour cells, not a weak mutation. | 4 |
 | Jaccard index | Of all variants seen in either of two samples, the fraction seen in both. 1 = identical, 0 = nothing shared. | 6 |
 | Missense vs nonsense | Missense swaps one amino acid; nonsense cuts the protein short. The conjecture predicts nonsense Apc mutations only in the fourth tumour. | 5 |
+| Mutation spectrum | The mix of letter-swaps (C>A, C>T, ...) in a tumour. Different carcinogens favour different swaps, so it acts as a chemical fingerprint. | 7 |
+| Pyrimidine convention | Writing every mutation from the C or T side, because G>T on one DNA strand is the same event as C>A on the other. | 7 |

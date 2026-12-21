@@ -1,0 +1,120 @@
+Detecting adapter sequence for read1...
+>Nextera_LMP_Read1_External_Adapter | >Illumina Multiplexing Index Sequencing Primer
+GATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+
+Detecting adapter sequence for read2...
+@SRR36390741.10764TCATAAAGGTAGCATCTAATTGGT4H7WLT4:2:1102613 LH028856/2
+Expected '+', got @RR363900922:1ATAGTAAGGGCTTGRR363907IIIIIICAACAAGTG1102:20AGAAGCTAGAAACG907III0741.10CCATGII9III* LH009CIIIIIII0741.10GTAAAATATTTTGTTGTT2:1102:23 LH0T4:2:11IIIIIIR363907ATAAAGIIIIIIIIIIIIIIIIIATCTAAGCATGTGCGTCCCTCCCGAAGCTGCGCGCTCGGTCIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIIIIII028870/2
+Your FASTQ may be invalid, please check the tail of your FASTQ file
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+@SRR36390741.10764TCATAAAGGTAGCATCTAATTGGT4H7WLT4:2:1102613 LH028856/2
+Expected '+', got @RR363900922:1ATAGTAAGGGCTTGRR363907IIIIIICAACAAGTG1102:20AGAAGCTAGAAACG907III0741.10CCATGII9III* LH009CIIIIIII0741.10GTAAAATATTTTGTTGTT2:1102:23 LH0T4:2:11IIIIIIR363907ATAAAGIIIIIIIIIIIIIIIIIATCTAAGCATGTGCGTCCCTCCCGAAGCTGCGCGCTCGGTCIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIIIIII028870/2
+Your FASTQ may be invalid, please check the tail of your FASTQ file
+
+WARNING: different read numbers of the 101 pack
+Read1 pack size: 1000
+Read2 pack size: 641
+Ignore the unmatched reads
+
+Read1 before filtering:
+total reads: 107641
+total bases: 16146150
+Q20 bases: 15940763(98.728%)
+Q30 bases: 15439782(95.6252%)
+Q40 bases: 15439782(95.6252%)
+
+Read2 before filtering:
+total reads: 107641
+total bases: 16146150
+Q20 bases: 15948198(98.774%)
+Q30 bases: 15487650(95.9216%)
+Q40 bases: 15487650(95.9216%)
+
+Read1 after filtering:
+total reads: 106283
+total bases: 15602296
+Q20 bases: 15503810(99.3688%)
+Q30 bases: 15101134(96.7879%)
+Q40 bases: 15101134(96.7879%)
+
+Read2 after filtering:
+total reads: 106283
+total bases: 15603206
+Q20 bases: 15504417(99.3669%)
+Q30 bases: 15152494(97.1114%)
+Q40 bases: 15152494(97.1114%)
+
+Filtering result:
+reads passed filter: 212566
+reads failed due to low quality: 2418
+reads failed due to too many N: 120
+reads failed due to too short: 176
+reads failed due to adapter dimer: 2
+reads with adapter trimmed: 13923
+bases trimmed due to adapters: 699093
+
+Duplication rate: 11.9936%
+
+Insert size peak (evaluated by paired-end reads): 249
+
+JSON report: logs/align/SRR36390741.fastp.json
+HTML report: logs/align/SRR36390741.fastp.html
+
+fastp -i data/fastq/SRR36390741_1.fq.gz -I data/fastq/SRR36390741_2.fq.gz -o data/fastq/SRR36390741_1.t.fq -O data/fastq/SRR36390741_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/SRR36390741.fastp.json -h logs/align/SRR36390741.fastp.html 
+fastp v1.4.0, time used: 2 seconds
+Detecting adapter sequence for read1...
+>Nextera_LMP_Read1_External_Adapter | >Illumina Multiplexing Index Sequencing Primer
+GATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 8000000
+total bases: 1200000000
+Q20 bases: 1189613085(99.1344%)
+Q30 bases: 1164194591(97.0162%)
+Q40 bases: 1164194591(97.0162%)
+
+Read2 before filtering:
+total reads: 8000000
+total bases: 1200000000
+Q20 bases: 1186840699(98.9034%)
+Q30 bases: 1156904671(96.4087%)
+Q40 bases: 1156904671(96.4087%)
+
+Read1 after filtering:
+total reads: 7927034
+total bases: 1167017828
+Q20 bases: 1161983062(99.5686%)
+Q30 bases: 1141689230(97.8296%)
+Q40 bases: 1141689230(97.8296%)
+
+Read2 after filtering:
+total reads: 7927034
+total bases: 1167080036
+Q20 bases: 1160096693(99.4016%)
+Q30 bases: 1136584664(97.387%)
+Q40 bases: 1136584664(97.387%)
+
+Filtering result:
+reads passed filter: 15854068
+reads failed due to low quality: 125834
+reads failed due to too many N: 10858
+reads failed due to too short: 9040
+reads failed due to adapter dimer: 200
+reads with adapter trimmed: 918257
+bases trimmed due to adapters: 45094023
+
+Duplication rate: 23.5592%
+
+Insert size peak (evaluated by paired-end reads): 257
+
+JSON report: logs/align/SRR36390741.fastp.json
+HTML report: logs/align/SRR36390741.fastp.html
+
+fastp -i data/fastq/SRR36390741_1.fq -I data/fastq/SRR36390741_2.fq -o data/fastq/SRR36390741_1.t.fq -O data/fastq/SRR36390741_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/SRR36390741.fastp.json -h logs/align/SRR36390741.fastp.html 
+fastp v1.4.0, time used: 23 seconds

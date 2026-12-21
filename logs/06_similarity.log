@@ -1,0 +1,18 @@
+variants: 2222  samples: 10
+variants carried per sample:
+mc38_2018    332
+mc38_2020    450
+mc38_2021    310
+anchor4a     765
+anchor4b     772
+mc38_2022    446
+mc38_2023    365
+anchor4d     922
+anchor4c     931
+mc38_2019    359
+wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/figures/heatmap_real.png
+wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/figures/heatmap_shuffled.png
+
+real     pairwise Jaccard: median 0.007  max 0.914
+shuffled pairwise Jaccard: median 0.123  max 0.277
+If the real max is not well above the shuffled max, the grouping is not real.

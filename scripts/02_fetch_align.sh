@@ -39,22 +39,41 @@ while IFS=$'\t' read -r run study year label type note; do
 
   # ENA gives one URL for single-end runs, two (semicolon-separated) for paired-end.
   URLS=$(awk -F'\t' -v r="$run" '$1==r{print $2}' data/meta/fastq_urls.tsv)
-  IFS=';' read -r U1 U2 <<< "$URLS"
+  # ENA sometimes lists three files: an orphan unpaired file PLUS _1 and _2.
+  # Always prefer the _1/_2 pair; fall back to the single file if there is no pair.
+  U1=$(tr ';' '\n' <<< "$URLS" | grep -E '_1\.fastq\.gz$' | head -1)
+  U2=$(tr ';' '\n' <<< "$URLS" | grep -E '_2\.fastq\.gz$' | head -1)
+  if [ -z "$U1" ]; then U1=$(tr ';' '\n' <<< "$URLS" | head -1); U2=""; fi
   echo "--- $run ($label, $type) $(date -u +%FT%TZ)" | tee -a "$MAIN_LOG"
 
-  # Stream the first N reads of one file, with retries. head closes the pipe
-  # early so curl/gunzip get SIGPIPE: expected, hence the || true. We verify by
-  # counting reads afterwards rather than trusting exit codes.
-  fetch() {   # fetch <url> <outfile>
-    local url="$1" out="$2" try got
-    for try in 1 2 3; do
-      { curl -sfL --retry 2 --retry-delay 3 "https://$url" | gunzip -c | head -n "$N_LINES" | gzip -1 > "$out"; } 2>/dev/null || true
-      got=$(( $(gunzip -c "$out" 2>/dev/null | wc -l) / 4 ))
-      if [ "$got" -ge 1000000 ]; then echo "$got"; return 0; fi
-      echo "    attempt $try for $(basename "$out") gave $got reads, retrying" >> "$MAIN_LOG"
-      sleep 5
+  # Download in resumable byte-range chunks rather than one long stream.
+  # A single long transfer through this connection truncates often
+  # ("gunzip: unexpected end of file"); a chunk that fails is simply refetched.
+  # We grab a fixed number of BYTES, then take the first N reads from them, so a
+  # short final chunk is harmless: we only ever read the head of the file.
+  CHUNK=100000000                      # 100 MB per request
+  TARGET=$(( 1200000000 ))             # ~1.2 GB of gzip holds well over 8M reads
+  fetch() {   # fetch <url> <outfile.gz>  -> prints reads obtained
+    local url="$1" out="$2" off=0 end rc tmp="$2.chunk"
+    : > "$out"
+    while [ "$off" -lt "$TARGET" ]; do
+      end=$(( off + CHUNK - 1 ))
+      [ "$end" -ge "$TARGET" ] && end=$(( TARGET - 1 ))
+      rc=1
+      for try in 1 2 3 4; do
+        if curl -sfL --retry 3 --retry-all-errors --max-time 600 \
+                -r "${off}-${end}" "https://$url" -o "$tmp" 2>/dev/null; then rc=0; break; fi
+        sleep $(( try * 3 ))
+      done
+      if [ "$rc" -ne 0 ] || [ ! -s "$tmp" ]; then break; fi   # end of file, or gave up
+      cat "$tmp" >> "$out"; rm -f "$tmp"
+      # stop early once we already hold enough reads
+      if [ $(( $(gunzip -c "$out" 2>/dev/null | head -n "$N_LINES" | wc -l) )) -ge "$N_LINES" ]; then break; fi
+      off=$(( end + 1 ))
     done
-    echo "0"; return 1
+    gunzip -c "$out" 2>/dev/null | head -n "$N_LINES" > "${out%.gz}" || true
+    rm -f "$out" "$tmp"
+    echo $(( $(wc -l < "${out%.gz}") / 4 ))
   }
 
   G1=$(fetch "$U1" data/fastq/${run}_1.fq.gz)
@@ -65,23 +84,23 @@ while IFS=$'\t' read -r run study year label type note; do
   # zero pairs and the sample vanishes from the analysis.
   if [ "$G1" -lt 1000000 ] || { [ -n "${U2:-}" ] && [ "$G2" != "$G1" ]; }; then
     echo "FAIL $run: read counts mate1=$G1 mate2=$G2 (need >=1M and equal)" | tee -a "$MAIN_LOG"
-    rm -f data/fastq/${run}_*.fq.gz; continue
+    rm -f data/fastq/${run}_*.fq data/fastq/${run}_*.fq.gz; continue
   fi
-  echo "    retrieved mate1=$G1 mate2=$G2 reads ($(du -ch data/fastq/${run}_*.fq.gz | tail -1 | cut -f1))" | tee -a "$MAIN_LOG"
+  echo "    retrieved mate1=$G1 mate2=$G2 reads" | tee -a "$MAIN_LOG"
 
   # fastp trims adapters and drops low-quality reads. A bad base looks exactly
   # like a mutation, so this filter protects every later conclusion.
   if [ -n "${U2:-}" ]; then
-    fastp -i data/fastq/${run}_1.fq.gz -I data/fastq/${run}_2.fq.gz \
+    fastp -i data/fastq/${run}_1.fq -I data/fastq/${run}_2.fq \
           -o data/fastq/${run}_1.t.fq -O data/fastq/${run}_2.t.fq \
           --detect_adapter_for_pe -w "$THREADS" \
           -j logs/align/${run}.fastp.json -h logs/align/${run}.fastp.html >> logs/align/${run}.fastp.log 2>&1
-    rm -f data/fastq/${run}_1.fq.gz data/fastq/${run}_2.fq.gz   # free space early
+    rm -f data/fastq/${run}_1.fq data/fastq/${run}_2.fq   # free space early
     IN_ARGS=(-1 data/fastq/${run}_1.t.fq -2 data/fastq/${run}_2.t.fq)
   else
-    fastp -i data/fastq/${run}_1.fq.gz -o data/fastq/${run}_1.t.fq -w "$THREADS" \
+    fastp -i data/fastq/${run}_1.fq -o data/fastq/${run}_1.t.fq -w "$THREADS" \
           -j logs/align/${run}.fastp.json -h logs/align/${run}.fastp.html >> logs/align/${run}.fastp.log 2>&1
-    rm -f data/fastq/${run}_1.fq.gz
+    rm -f data/fastq/${run}_1.fq
     IN_ARGS=(-U data/fastq/${run}_1.t.fq)
   fi
 
@@ -100,6 +119,24 @@ while IFS=$'\t' read -r run study year label type note; do
   samtools flagstat "$CRAM" > logs/align/${run}.flagstat.txt
 
   rm -f data/fastq/${run}_*.fq data/fastq/${run}_*.fq.gz   # free disk before next sample
+
+  # Guard: a sample that lost most of its reads on the way (corrupt gzip member,
+  # truncated stream) aligns at a fine-looking RATE but on almost no reads.
+  # A rate without a denominator is meaningless, so check the denominator.
+  ALN=$(grep -oE "Total (pairs|reads):[[:space:]]+[0-9]+" logs/align/${run}.hisat2.txt | grep -oE "[0-9]+$" || echo 0)
+  if [ "${ALN:-0}" -lt 2000000 ]; then
+    echo "FAIL $run: only $ALN read pairs/reads reached the aligner (expected ~$N_READS)" | tee -a "$MAIN_LOG"
+    rm -f "$CRAM" "$CRAM".crai; continue
+  fi
+
+  # Guard: base quality. A run whose bases are mostly below Q30 will generate
+  # false variants that masquerade as a distinct tumour.
+  Q30=$(python3 -c "import json;print(json.load(open('logs/align/${run}.fastp.json'))['summary']['after_filtering']['q30_rate'])" 2>/dev/null || echo 1)
+  if python3 -c "import sys;sys.exit(0 if float('$Q30')<0.5 else 1)"; then
+    echo "FAIL $run: q30 rate $Q30 below 0.5 - base quality too poor for variant calling" | tee -a "$MAIN_LOG"
+    rm -f "$CRAM" "$CRAM".crai; continue
+  fi
+  echo "    q30=$Q30 reads_to_aligner=$ALN" | tee -a "$MAIN_LOG"
 
   # Do not let a failed alignment pass silently: an absent/empty CRAM is a FAIL.
   if [ ! -s "$CRAM" ]; then

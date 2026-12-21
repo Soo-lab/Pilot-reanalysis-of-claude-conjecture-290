@@ -1,0 +1,16 @@
+18572386 + 0 in total (QC-passed reads + QC-failed reads)
+15854068 + 0 primary
+2718318 + 0 secondary
+0 + 0 supplementary
+0 + 0 duplicates
+0 + 0 primary duplicates
+17641152 + 0 mapped (94.99% : N/A)
+14922834 + 0 primary mapped (94.13% : N/A)
+15854068 + 0 paired in sequencing
+7927034 + 0 read1
+7927034 + 0 read2
+14522482 + 0 properly paired (91.60% : N/A)
+14600938 + 0 with itself and mate mapped
+321896 + 0 singletons (2.03% : N/A)
+57470 + 0 with mate mapped to a different chr
+39805 + 0 with mate mapped to a different chr (mapQ>=5)

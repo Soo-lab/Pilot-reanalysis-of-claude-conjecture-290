@@ -26,7 +26,7 @@ cd "$(dirname "$0")/.."
 IN=results/variants/raw.vcf.gz
 OUT=results/variants
 LOG=logs/04_filter_variants.log
-MGP=https://ftp.ebi.ac.uk/pub/databases/mousegenomes/REL-2112-v8-SNPs_Indels/mgp_REL2021_snps.vcf.gz
+MGP=data/ref/mus_musculus.vcf.gz   # Ensembl 113 mouse variation catalogue, GRCm39, held locally
 
 MIN_QUAL=30       # variant-level confidence
 MIN_ALT=4         # at least this many reads supporting the mutation, in the sample that carries it
@@ -37,7 +37,7 @@ MIN_DP_ALL=8      # every sample needs >=8 reads at the site, or we cannot say "
   echo "=== start $(date -u +%FT%TZ)"
   echo "bcftools: $(bcftools --version | head -1)"
   echo "THRESHOLDS min_qual=$MIN_QUAL min_alt_reads=$MIN_ALT min_vaf=$MIN_VAF min_depth_all_samples=$MIN_DP_ALL"
-  echo "germline:  MGP REL2021 (remote, GRCm39)"
+  echo "germline:  Ensembl 113 mouse variation (local, GRCm39): $MGP"
   echo "input sites: $(bcftools index -n $IN)"
 } | tee "$LOG"
 
@@ -52,15 +52,24 @@ bcftools view -e '(REF="A" & ALT="G") | (REF="T" & ALT="C")' -Oz -o "$OUT/s2_noe
 bcftools index -t "$OUT/s2_noedit.vcf.gz"
 echo "after RNA-edit removal: $(bcftools index -n $OUT/s2_noedit.vcf.gz) (dropped $(( $(bcftools index -n $OUT/s1_depth.vcf.gz) - $(bcftools index -n $OUT/s2_noedit.vcf.gz) )) A>G/T>C sites)" | tee -a "$LOG"
 
-# 2. germline: remove anything already known as a mouse strain variant
-bcftools view -R <(bcftools query -f '%CHROM\t%POS\n' "$OUT/s2_noedit.vcf.gz") "$MGP" 2>>"$LOG" \
-  | bcftools query -f '%CHROM\t%POS\n' > "$OUT/germline_hits.txt" || true
-echo "germline sites matched in MGP: $(wc -l < "$OUT/germline_hits.txt" | tr -d ' ')" | tee -a "$LOG"
-if [ -s "$OUT/germline_hits.txt" ]; then
-  bcftools view -T "^$OUT/germline_hits.txt" -Oz -o "$OUT/somatic.vcf.gz" "$OUT/s2_noedit.vcf.gz"
-else
-  cp "$OUT/s2_noedit.vcf.gz" "$OUT/somatic.vcf.gz"
+# 2. germline: remove anything already known as a mouse strain variant.
+# Held locally (1.3 GB). We first tried remote slicing of the 23 GB Sanger MGP
+# catalogue, but that server became unreliable (502s, empty range requests).
+# The region list must be a real file: bcftools cannot read it from a pipe.
+bcftools query -f '%CHROM\t%POS\n' "$OUT/s2_noedit.vcf.gz" > "$OUT/query_positions.txt"
+echo "querying germline catalogue for $(wc -l < "$OUT/query_positions.txt" | tr -d ' ') positions (local catalogue, GRCm39)" | tee -a "$LOG"
+bcftools view -H -R "$OUT/query_positions.txt" "$MGP" 2>>"$LOG" \
+  | cut -f1,2 | sort -u > "$OUT/germline_hits.txt"
+GH=$(wc -l < "$OUT/germline_hits.txt" | tr -d ' ')
+echo "germline sites matched in MGP: $GH" | tee -a "$LOG"
+# A zero match is implausible for mouse RNA-seq: treat it as a failed lookup,
+# not as "no germline variants", and stop rather than report a false result.
+if [ "$GH" -eq 0 ]; then
+  echo "ERROR: germline lookup returned nothing. Refusing to continue: an unfiltered" | tee -a "$LOG"
+  echo "       germline set would inflate sharing between every pair of samples." | tee -a "$LOG"
+  exit 1
 fi
+bcftools view -T "^$OUT/germline_hits.txt" -Oz -o "$OUT/somatic.vcf.gz" "$OUT/s2_noedit.vcf.gz"
 bcftools index -t "$OUT/somatic.vcf.gz"
 echo "FINAL somatic candidate sites: $(bcftools index -n $OUT/somatic.vcf.gz)" | tee -a "$LOG"
 echo "=== end $(date -u +%FT%TZ)" | tee -a "$LOG"

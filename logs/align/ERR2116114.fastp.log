@@ -1,0 +1,52 @@
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+
+Read1 before filtering:
+total reads: 8000000
+total bases: 400000000
+Q20 bases: 392342869(98.0857%)
+Q30 bases: 383656403(95.9141%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 8000000
+total bases: 400000000
+Q20 bases: 389665140(97.4163%)
+Q30 bases: 379348775(94.8372%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 7996295
+total bases: 399718626
+Q20 bases: 392088794(98.0912%)
+Q30 bases: 383417154(95.9218%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 7996295
+total bases: 399718626
+Q20 bases: 389453842(97.432%)
+Q30 bases: 379170346(94.8593%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 15992590
+reads failed due to low quality: 2698
+reads failed due to too many N: 4712
+reads failed due to too short: 0
+reads failed due to adapter dimer: 0
+reads with adapter trimmed: 18740
+bases trimmed due to adapters: 192674
+
+Duplication rate: 2.65355%
+
+Insert size peak (evaluated by paired-end reads): 50
+
+JSON report: logs/align/ERR2116114.fastp.json
+HTML report: logs/align/ERR2116114.fastp.html
+
+fastp -i data/fastq/ERR2116114_1.fq.gz -I data/fastq/ERR2116114_2.fq.gz -o data/fastq/ERR2116114_1.t.fq -O data/fastq/ERR2116114_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/ERR2116114.fastp.json -h logs/align/ERR2116114.fastp.html 
+fastp v1.4.0, time used: 10 seconds

@@ -1,0 +1,6 @@
+HISAT2 summary stats:
+	Total reads: 7999937
+		Aligned 0 time: 72194 (0.90%)
+		Aligned 1 time: 6847722 (85.60%)
+		Aligned >1 times: 1080021 (13.50%)
+	Overall alignment rate: 99.10%

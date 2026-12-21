@@ -37,3 +37,85 @@ genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
     done: 240M, 	Overall alignment rate: 97.74%
     disk free: 18Gi
 --- SRR36390743 (anchor4c, tumor) 2026-12-20T17:26:03Z
+    retrieved mate1=8000000 mate2=8000000 reads (1.1G)
+    done: 192M, 	Overall alignment rate: 91.07%
+    disk free: 18Gi
+--- SRR36390741 (anchor4d, tumor) 2026-12-20T17:48:39Z
+    retrieved mate1=8000000 mate2=8000000 reads (2.8G)
+    done: 3.0M, 	Overall alignment rate: 94.06%
+    disk free: 18Gi
+--- SRR5136275 (mc38_2017, cells) 2026-12-20T18:53:32Z
+    retrieved mate1=8000000 mate2=0 reads (1.2G)
+    done: 784M, 	Overall alignment rate: 66.68%
+    disk free: 17Gi
+--- ERR2116114 (mc38_2018, cells) 2026-12-20T19:16:52Z
+    retrieved mate1=8000000 mate2=8000000 reads (720M)
+    done: 272M, 	Overall alignment rate: 98.30%
+    disk free: 17Gi
+--- SRR11171670 (mc38_2020, cells) 2026-12-20T19:30:19Z
+    retrieved mate1=8000000 mate2=8000000 reads (1.5G)
+    done: 432M, 	Overall alignment rate: 95.96%
+    disk free: 19Gi
+--- SRR12885017 (mc38_2021, cells) 2026-12-20T20:07:01Z
+    retrieved mate1=8000000 mate2=0 reads (512M)
+    done: 192M, 	Overall alignment rate: 99.10%
+    disk free: 19Gi
+--- SRR15859466 (mc38_2022, cells) 2026-12-20T20:20:52Z
+    retrieved mate1=8000000 mate2=8000000 reads (992M)
+    done: 192M, 	Overall alignment rate: 98.62%
+    disk free: 19Gi
+--- SRR25692654 (mc38_2023, cells) 2026-12-20T20:44:23Z
+    retrieved mate1=8000000 mate2=8000000 reads (1.0G)
+    done: 144M, 	Overall alignment rate: 96.66%
+    disk free: 18Gi
+=== end 2026-12-20T21:02:46Z
+=== start 2026-12-20T21:03:59Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+--- SRR36390741 (anchor4d, tumor) 2026-12-20T21:03:59Z
+    attempt 1 for SRR36390741_2.fq.gz gave 321467 reads, retrying
+    attempt 2 for SRR36390741_2.fq.gz gave 0 reads, retrying
+    attempt 3 for SRR36390741_2.fq.gz gave 578385 reads, retrying
+FAIL SRR36390741: read counts mate1=8000000 mate2=0 (need >=1M and equal)
+--- SRR8558688 (mc38_2019, cells) 2026-12-20T21:13:47Z
+    attempt 1 for SRR8558688_2.fq.gz gave 0 reads, retrying
+    attempt 2 for SRR8558688_2.fq.gz gave 0 reads, retrying
+    attempt 3 for SRR8558688_2.fq.gz gave 0 reads, retrying
+FAIL SRR8558688: read counts mate1=1161087 mate2=0 (need >=1M and equal)
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+=== end 2026-12-20T21:15:21Z
+=== start 2026-12-20T21:17:27Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+--- SRR36390741 (anchor4d, tumor) 2026-12-20T21:17:27Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.976083 reads_to_aligner=7927034
+    done: 192M, 	Overall alignment rate: 94.13%
+    disk free: 19Gi
+--- SRR8558688 (mc38_2019, cells) 2026-12-20T21:49:29Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.955986 reads_to_aligner=7967245
+    done: 240M, 	Overall alignment rate: 99.92%
+    disk free: 18Gi
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+=== end 2026-12-20T22:05:15Z

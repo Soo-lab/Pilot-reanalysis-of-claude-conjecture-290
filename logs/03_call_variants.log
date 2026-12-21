@@ -1,0 +1,13 @@
+=== start 2026-12-20T22:05:29Z
+samples:  10
+bcftools: bcftools 1.25
+genome:   GRCm39 Ensembl 113
+THRESHOLDS min_base_quality=20 min_mapping_quality=20 max_depth=2000
+mode:     joint calling across all samples
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+Note: none of --samples-file, --ploidy or --ploidy-file given, assuming all sites are diploid
+[mpileup] 10 samples in 10 input files
+[mpileup] maximum number of reads per input file set to -d 2000
+raw variant sites: 434090
+=== end 2026-12-20T23:44:57Z
