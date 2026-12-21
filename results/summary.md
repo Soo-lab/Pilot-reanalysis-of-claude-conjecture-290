@@ -162,3 +162,67 @@ first-N reads (not random). Negative-control seed: 290.
 Load `data/cram/*.cram` in IGV with genome mm39 and `data/ref/GRCm39.fa` present.
 A real mutation shows the same non-reference base in many reads, on both strands,
 away from read ends.
+
+---
+
+# PI Test
+
+Three questions a lab PI would ask about this pilot, and which result answers each.
+
+## Q1. "Your anchors are tumours and your comparators are cultured cells. Haven't you just rediscovered that difference?"
+
+**This is the right question and it was our biggest design flaw.** The two variables are
+confounded by construction: every anchor is tumour tissue, every comparator is cultured.
+
+**Answered by Stage 8C and by the Trp53 depths.**
+
+- The confounder predicts anchors have *lower* variant allele fractions, because host
+  mouse cells dilute the tumour. Measured: **tumour 0.44, cultured 0.30** — the opposite
+  direction. Dilution cannot produce this grouping.
+- Dilution can only make a mutation *harder* to see. It cannot put Trp53 **G260V** into
+  all four anchors at 60–109 supporting reads while every comparator shows 48–187 reads
+  of pure reference. Nor can it explain the reciprocal pattern at G239V.
+- **715 variants are present in all four anchors and absent from all five comparators;
+  175 run the other way; only 4 are shared by both groups.** Dilution cannot create
+  group-exclusive variants, only lose them.
+
+**Not fully answered:** we have no cultured sample known to belong to the anchor group,
+nor a tumour sample from the comparator group. That 2×2 design is the proper fix and we
+did not run it.
+
+## Q2. "Ten samples, and one of your groups is a single run. How much of this is luck?"
+
+**Partly answered, and the honest answer differs per claim.**
+
+- *That the samples are not one line:* robust. Between-group sharing is 0.00–0.01 against
+  a shuffled-control maximum of 0.277 (Stage 7). This does not depend on sample count.
+- *That the anchors form a real group:* robust. Four samples, two laboratories, five years
+  apart, sharing 0.66–0.91.
+- *That mc38_2020 is a distinct group:* **not established.** n=1. It carries 450 variants
+  shared with nothing and lacks both Trp53 mutations, which is suggestive, but a single
+  run cannot distinguish a new group from a contaminated or mislabelled sample.
+- *That there are exactly four groups:* **not addressed.** We see three, possibly four.
+  The conjecture's count rests on 126 studies; ours cannot confirm or refute it.
+- Our comparator group's internal sharing spans 0.42–0.83, which is wide enough that it
+  may itself be two related sublines.
+
+## Q3. "You found no Kras and no Apc variants. The conjecture's whole fourth-tumour argument rests on Apc nonsense mutations. Doesn't that contradict it?"
+
+**No — but it does not support it either, and the distinction matters.**
+
+This is absence of evidence, not evidence of absence. Three reasons our pilot would miss
+them even if present:
+
+1. **The depth filter.** We required ≥8 reads in *all ten* samples at every site. Apc is
+   large and modestly expressed; any sample with a gap removes the site for everyone.
+   Of 434,090 raw calls, 431,266 died at this filter. We chose that strictness
+   deliberately so "absent" could never mean "not looked at" — the cost is reach.
+2. **RNA-seq sees only expressed genes.** A nonsense mutation truncates the protein and
+   often triggers the cell to destroy that RNA (nonsense-mediated decay), so the very
+   mutation class predicted is the class RNA-seq is worst at detecting.
+3. **8M read pairs per sample** is a pilot depth, not a discovery depth.
+
+**What would settle it:** re-run with the depth requirement applied per-sample rather than
+across all ten, targeted deep sequencing of Apc, or exome data where expression is
+irrelevant. Until then this pilot is silent on Apc, and we report it as untested rather
+than as a negative result.
