@@ -1,0 +1,12 @@
+=== germline concordance, min depth 10 in every sample
+raw calls at known germline positions: 104213
+germline sites with >=10 reads in ALL samples: 341
+
+=== mean % germline disagreement ===
+      A     B     C
+A  1.96  5.93  7.18
+B  5.93  2.51  3.81
+C  7.18  3.81  2.54
+
+Diagonal = within a group (same mouse expected). Off-diagonal = between groups.
+If off-diagonal clearly exceeds the diagonal, the groups trace to different mice.

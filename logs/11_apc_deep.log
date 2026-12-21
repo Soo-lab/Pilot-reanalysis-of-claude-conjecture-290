@@ -1,0 +1,16 @@
+=== start 2026-12-21T23:24:15Z
+bcftools: bcftools 1.25
+THRESHOLDS min_bq=20 min_mq=20 QUAL>=30; NO cross-sample depth requirement; indels KEPT
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+Note: none of --samples-file, --ploidy or --ploidy-file given, assuming all sites are diploid
+[mpileup] 16 samples in 16 input files
+[mpileup] maximum number of reads per input file set to -d 4000
+variant sites in Apc+Kras+Trp53 without the cross-sample filter: 201
+
+=== mean read depth per gene per sample (if this is ~0, absence means nothing) ===
+Apc         1     1     0     2     1     1     0     1     1     1     4     1     1     1     4     1
+Kras        4     3     1    12    12     8     1     9     8     4    10     7     7     6     0     3
+Trp53      14     9     6    25    27    50     8    34    35    17     3    29    16    18    31    12
+sample  DRR23 ERR21 ERR96 SRR11 SRR11 SRR12 SRR12 SRR13 SRR13 SRR15 SRR20 SRR25 SRR36 SRR36 SRR85 SRR90
+=== end 2026-12-21T23:24:19Z

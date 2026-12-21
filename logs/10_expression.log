@@ -1,0 +1,66 @@
+anchor4a: 0 mapped reads counted
+anchor4b: 0 mapped reads counted
+anchor4c: 0 mapped reads counted
+anchor4d: 0 mapped reads counted
+mc38_2019: 0 mapped reads counted
+mc38_2018: 0 mapped reads counted
+mc38_2020: 0 mapped reads counted
+mc38_2021: 0 mapped reads counted
+mc38_2022: 0 mapped reads counted
+mc38_2023: 0 mapped reads counted
+sib_2020: 0 mapped reads counted
+tum_2019: 0 mapped reads counted
+tum_2020: 0 mapped reads counted
+mc38_2020b: 0 mapped reads counted
+mc38_2023b: 0 mapped reads counted
+mc38_2023c: 0 mapped reads counted
+
+=== mean CPM by group ===
+            Epcam  Gpa33  Axin2  Vil1  Cdh17  Lgals4  Hnf4a  Cdx2  Muc2  Krt20  Actb  Gapdh  Rpl13a  Ptprc  Col1a1  Vim  Acta2  Mki67
+A anchors     0.0    0.0    0.0   0.0    0.0     0.0    0.0   0.0   0.0    0.0   0.0    0.0     0.0    0.0     0.0  0.0    0.0    0.0
+B majority    0.0    0.0    0.0   0.0    0.0     0.0    0.0   0.0   0.0    0.0   0.0    0.0     0.0    0.0     0.0  0.0    0.0    0.0
+C 2020line    0.0    0.0    0.0   0.0    0.0     0.0    0.0   0.0   0.0    0.0   0.0    0.0     0.0    0.0     0.0  0.0    0.0    0.0
+unplaced      0.0    0.0    0.0   0.0    0.0     0.0    0.0   0.0   0.0    0.0   0.0    0.0     0.0    0.0     0.0  0.0    0.0    0.0
+
+=== panel scores (mean CPM) ===
+            intestinal  housekeeping (control)  mesenchymal  Ptprc (host immune)
+A anchors          0.0                     0.0          0.0                  0.0
+B majority         0.0                     0.0          0.0                  0.0
+C 2020line         0.0                     0.0          0.0                  0.0
+unplaced           0.0                     0.0          0.0                  0.0
+
+If housekeeping is high everywhere, the counting works and a low intestinal
+score is a real biological absence, not a technical failure.
+anchor4a: 17,312,830 mapped reads counted
+anchor4b: 17,212,388 mapped reads counted
+anchor4c: 16,725,043 mapped reads counted
+anchor4d: 17,641,152 mapped reads counted
+mc38_2019: 16,866,089 mapped reads counted
+mc38_2018: 18,962,193 mapped reads counted
+mc38_2020: 16,329,314 mapped reads counted
+mc38_2021: 10,409,207 mapped reads counted
+mc38_2022: 17,706,304 mapped reads counted
+mc38_2023: 17,244,247 mapped reads counted
+sib_2020: 16,494,550 mapped reads counted
+tum_2019: 16,175,886 mapped reads counted
+tum_2020: 18,119,628 mapped reads counted
+mc38_2020b: 16,018,555 mapped reads counted
+mc38_2023b: 17,357,990 mapped reads counted
+mc38_2023c: 18,002,890 mapped reads counted
+
+=== mean CPM by group ===
+            Epcam  Gpa33  Axin2  Vil1  Cdh17  Lgals4  Hnf4a  Cdx2  Muc2  Krt20    Actb  Gapdh  Rpl13a  Ptprc  Col1a1     Vim  Acta2  Mki67
+A anchors   272.4   69.4  556.7  19.1    0.3     0.4    0.0   8.0   1.0    2.9  1440.8  209.1  1593.5   14.2    88.4   125.2   10.0  197.1
+B majority    0.2    0.5    4.6   9.8    1.0     0.8    0.3   0.0   0.2    0.6  1771.5  167.4   713.7   32.8    87.3  2596.9    4.0  266.9
+C 2020line    0.1    0.0    1.7   6.8    0.0     2.0    0.2   0.0   0.1    0.0  2281.3  314.8  1516.7   13.0   243.6  2202.8   20.6  338.4
+unplaced      0.5    0.1    4.2  12.4    8.9    12.5    0.1   0.0   0.3    0.1  5169.2   72.0   622.2  619.3    17.0   268.5   11.6   52.0
+
+=== panel scores (mean CPM) ===
+            intestinal  housekeeping (control)  mesenchymal  Ptprc (host immune)
+A anchors         93.0                  1081.1         74.5                 14.2
+B majority         1.8                   884.2        896.1                 32.8
+C 2020line         1.1                  1370.9        822.3                 13.0
+unplaced           3.9                  1954.4         99.0                619.3
+
+If housekeeping is high everywhere, the counting works and a low intestinal
+score is a real biological absence, not a technical failure.
