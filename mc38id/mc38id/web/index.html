@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mc38id: MC38 lineage checker and evidence browser</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <h1 class="app-title">mc38id: MC38 lineage checker and evidence browser</h1>
+      <nav class="app-nav" aria-label="Screens">
+        <button type="button" id="nav-lineage" aria-current="page">Lineage checker</button>
+        <button type="button" id="nav-evidence">Evidence browser</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <section id="screen-lineage" aria-labelledby="lineage-heading">
+      <h2 id="lineage-heading" tabindex="-1">Lineage checker</h2>
+      <p>Point the tool at a BAM, CRAM or VCF on the server machine. The result is group A, group B, group C, or an explicit refusal to call. A refusal is a deliberate answer, not a failure.</p>
+
+      <div class="app-main--split">
+        <section class="panel" aria-labelledby="form-heading">
+          <h3 id="form-heading" class="panel-title">Input</h3>
+          <form id="check-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="bam-path">File path on the server machine (required)</label>
+              <p class="field-hint" id="bam-path-hint">Multi-gigabyte files are read in place. Paste a path; files are not uploaded.</p>
+              <input class="field-input" type="text" id="bam-path" name="path" autocomplete="off" aria-describedby="bam-path-hint bam-path-error">
+              <p id="bam-path-error" class="field-hint" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="ref-path">Reference FASTA path (optional)</label>
+              <input class="field-input" type="text" id="ref-path" name="ref" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="field-label" for="sample-name">Sample name (optional, for multi-sample VCFs)</label>
+              <input class="field-input" type="text" id="sample-name" name="sample" autocomplete="off">
+            </div>
+            <button type="submit" id="check-submit" class="btn btn--primary">Check lineage</button>
+          </form>
+        </section>
+
+        <div>
+          <div id="lineage-result">
+            <p>No check has been run yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="inputs-heading">
+        <h3 id="inputs-heading">Server inputs</h3>
+        <div id="status-result"><p>Loading input status.</p></div>
+      </section>
+
+      <section aria-labelledby="panels-heading">
+        <h3 id="panels-heading">Pilot panel derivation</h3>
+        <div id="panels-result"><p>Loading panel derivation.</p></div>
+      </section>
+    </section>
+
+    <section id="screen-evidence" aria-labelledby="evidence-heading" hidden>
+      <h2 id="evidence-heading" tabindex="-1">Evidence browser</h2>
+      <p>Interactive presentation of the existing study results. Every chart has a data table, closed by default. Heatmap cells are one tab stop per grid: press Tab to reach a grid, then use the arrow keys to move between cells, Home and End for the row start and end. Each cell is announced with its value.</p>
+      <p><button type="button" id="evidence-reload">Reload study results</button> <span id="evidence-status" role="status"></span></p>
+
+      <section aria-labelledby="caveats-heading">
+        <h3 id="caveats-heading">Read these before the charts</h3>
+        <div class="caveat">Group C's R242L is subclonal (VAF 0.11-0.28) and was genotyped reference in one of its three samples despite carrying alternate reads.</div>
+        <div class="caveat">No Apc variant survived filtering; the pilot is silent on Apc, not negative.</div>
+        <div class="caveat">The count of four groups is NOT confirmed: three solid groups plus two unplaced samples. <span id="caveat-sample-count">The samples in the call</span> cannot confirm or refute the count of four.</div>
+        <div class="caveat">Group B may not be homogeneous: internal sharing spans 0.39-0.85.</div>
+        <div class="caveat">These group identities are NOT mapped to the conjecture's published A, B and C labels.</div>
+        <div class="caveat">RNA-seq sees only expressed genes.</div>
+        <div class="caveat">mc38_2023b and mc38_2023c are unplaced and host-immune-dominated. They are explicitly not a fourth group.</div>
+      </section>
+
+      <section aria-labelledby="similarity-heading">
+        <h3 id="similarity-heading">Sample similarity: real data and shuffled control</h3>
+        <div id="ev-similarity-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="hotspots-heading">
+        <h3 id="hotspots-heading">Trp53 hotspots</h3>
+        <div id="ev-hotspots-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="spectrum-heading">
+        <h3 id="spectrum-heading">Mutation spectrum by group</h3>
+        <div id="ev-spectrum-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="sbs96-heading">
+        <h3 id="sbs96-heading">96-channel mutation profiles</h3>
+        <div id="ev-sbs96-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="fit-heading">
+        <h3 id="fit-heading">Signature fit by group</h3>
+        <div id="ev-fit-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="expr-group-heading">
+        <h3 id="expr-group-heading">Expression by group</h3>
+        <div id="ev-expr-group-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="expr-cpm-heading">
+        <h3 id="expr-cpm-heading">Expression per sample</h3>
+        <div id="ev-expr-cpm-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="germline-heading">
+        <h3 id="germline-heading">Germline discordance</h3>
+        <div id="ev-germline-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="samples-heading">
+        <h3 id="samples-heading">Sample table</h3>
+        <div id="ev-samples-body"><p>Loading.</p></div>
+      </section>
+
+      <section aria-labelledby="groups-heading">
+        <h3 id="groups-heading">Group assignments</h3>
+        <div id="ev-groups-body"><p>Loading.</p></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+cache/
+
+# The root .gitignore has a `data/` rule aimed at the repository's ~16 GB of reference
+# and CRAM files. It also catches mc38id/data/, which holds only this tool's own two
+# small config tables (groups.tsv and marker_sites.tsv, 8 KB together). Without them the
+# checker cannot run at all, so a fresh clone would get a broken tool. Re-include the
+# directory, then the two tables. Nothing large is ever written here; the panel cache
+# lives in mc38id/cache/, which stays ignored above.
+!data/
+!data/groups.tsv
+!data/marker_sites.tsv

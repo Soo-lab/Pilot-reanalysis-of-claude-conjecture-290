@@ -19,3 +19,35 @@
 2026-12-21 BUG+FIX extension downloads: 4/6 failed on mate-count mismatch (e.g. mate1=8000000 mate2=4648538). Cause: fixed 1.2 GB byte budget per mate, but mate 2 compresses worse so it ran out of bytes before reaching 8M reads. Fixes: (1) byte budget raised to 3 GB and treated as an upper bound only, stopping as soon as N_READS is reached; (2) if mates still differ, trim BOTH to their common length (same read order, so pairs stay aligned) provided >=3M reads remain, instead of discarding the sample; (3) MIN_READS floor of 3M applied consistently to the download and the aligner-side guard. Depth differences between samples are checked in Stage 8A.
 2026-12-21 OUTGROUPS added: B16F10 melanoma + LLC1 lung carcinoma (both C57BL/6, same strain as MC38) and CT26 colon carcinoma (BALB/c, different strain). Purpose: root the tree. If MC38 groups are as distant from each other as from an unrelated C57BL/6 tumour line, they cannot be one cell line.
 2026-12-22 BUG+FIX outgroup downloads all returned 0 bytes: the pipeline was launched with a trailing '&' inside a tool call, so the detached process ran outside the sandbox network allowlist. Relaunched as a proper background task with ftp.sra.ebi.ac.uk allowed.
+
+--- 2026-12-23 BUG: declared variant filters were never applied
+scripts/04_filter_variants.sh declared MIN_ALT=4 and MIN_VAF=0.20, echoed both to its log
+as "THRESHOLDS", and never referenced them again. No bcftools expression in that script
+used either value. Every result in this repository, from the 10-sample pilot onward, was
+therefore produced with NO per-genotype alt-read filter and NO per-genotype VAF filter.
+The filters that did run: QUAL>=30, biallelic SNVs only, MIN(FMT/DP)>=8 across all
+samples, removal of all A>G and T>C, and subtraction of known germline sites.
+
+How it was caught: a reviewer cross-checked results/summary.md against the genotypes in
+results/hotspots.tsv and found a claim the data contradicted. summary.md section 2 said
+mc38_2020's Trp53 R242L "fell below our 0.20 threshold and was formally called reference"
+and that "its two group-mates carry it above threshold". At chr11:69,480,037 the three
+group C samples are mc38_2020 15/139 VAF 0.108 called 0/0, sib_2020 16/146 VAF 0.110
+called 0/1, mc38_2020b 71/254 VAF 0.280 called 0/1. Two samples two thousandths of a VAF
+unit apart received opposite genotypes, which no 0.20 cut-off can produce, and only one
+group-mate is above 0.20 rather than two. The genotypes are bcftools call's own, decided
+on genotype likelihoods near its boundary.
+
+Decision: REMOVE the unused variables and correct the documentation, rather than start
+applying them. Applying a VAF>=0.20 genotype filter now would silently change every
+published number and would delete group C's R242L marker from all three of its carriers
+(0.108, 0.110, 0.280 -- two of three fall below). That is a change to the analysis, not a
+bug fix, and it must be re-run and re-reported as one if we ever make it.
+
+Corrected in this commit: scripts/04_filter_variants.sh (variables removed, log line now
+states that no per-genotype filter is applied), results/summary.md section 2 (correction
+note plus a per-sample table of the three R242L genotypes) and the "Reproducing this"
+section (now lists the filters that actually ran).
+
+Lesson: a threshold that is printed to a log is not a threshold that ran. Echoing
+parameters is not evidence they were applied; only the filter expression is.

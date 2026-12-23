@@ -21,3 +21,10 @@ suggestive, not proof.
 5 Hotspots (Kras/Trp53/Apc) · 6 Similarity heatmap · 7 Negative control ·
 8 Adversarial checks · 10 Expression · 11 Apc depth · 12 Germline ·
 13 COSMIC signatures · 14 Rooted tree with outgroups
+
+## mc38id: lineage checker and evidence browser
+- Checks your own BAM, CRAM or VCF against the three pilot MC38 lineages (A, B, C), or refuses to call.
+- Also browses the pilot results. Needs no network, no npm, no build step.
+- Run: `conda activate mc38-pilot && bash mc38id/run.sh`, then open `http://127.0.0.1:8765`.
+- Command line: `cd mc38id && python -m mc38id.cli report YOURFILE`.
+- Full guide and caveats: [mc38id/README.md](mc38id/README.md)

@@ -58,10 +58,29 @@ positions that happen to look mutated in any mouse tumour.
 
 Three groups, three different Trp53 mutations, mutually exclusive, perfectly partitioned.
 
-*Honest detail:* group C's R242L is subclonal (VAF 0.11–0.28). In mc38_2020 it is present
-at 15/139 reads but fell below our 0.20 threshold and was formally called reference. Its
-two group-mates carry it above threshold. We report it as group C's marker while noting
-it is weaker evidence than the other two.
+*Honest detail:* group C's R242L is subclonal, and its three carriers sit at very different
+allele fractions:
+
+| Sample | Alt / total | VAF | Genotype called |
+|---|---|---|---|
+| mc38_2020 | 15 / 139 | 0.108 | `0/0` — reference |
+| sib_2020 | 16 / 146 | 0.110 | `0/1` |
+| mc38_2020b | 71 / 254 | 0.280 | `0/1` |
+
+The first two differ by two thousandths of a VAF unit and received **opposite genotypes**.
+That is `bcftools call` weighing genotype likelihoods near its decision boundary, not a
+threshold we imposed — see the correction note below. We report R242L as group C's marker
+while noting it is weaker evidence than the other two, and that the group C result rests
+mainly on the 180-site exclusive panel rather than on this one position.
+
+> **Correction (third wave).** Earlier versions of this file said mc38_2020 "fell below our
+> 0.20 threshold and was formally called reference", and that "its two group-mates carry it
+> above threshold". Both statements were wrong. `scripts/04_filter_variants.sh` declares
+> `MIN_ALT=4` and `MIN_VAF=0.20` and echoes them to the log, but **no step ever applied
+> them**; the only filters that ran are QUAL≥30, biallelic SNVs, ≥8 reads in every sample,
+> A>G/T>C removal and the germline subtraction. And only one group-mate is above 0.20, not
+> two. The genotypes come from `bcftools call`. This was found by a reviewer checking our
+> own numbers against our own script. See `logs/00_decisions.log`.
 
 ## 3. Mutation spectra agree, independently
 
@@ -232,9 +251,9 @@ reconstruction: its decomposition is not trustworthy and we do not interpret it.
 
 ## What is uncertain
 
-1. **Group C's Trp53 R242L is subclonal** (VAF 0.11–0.28) and fell below threshold in one
-   of its three samples.
-2. **Group B may not be homogeneous** — internal sharing spans 0.40–0.85.
+1. **Group C's Trp53 R242L is subclonal** (VAF 0.108–0.280) and was genotyped as reference
+   in one of its three samples (§2).
+2. **Group B may not be homogeneous** — internal sharing spans 0.39–0.85.
 3. **mc38_2023b and mc38_2023c are unplaced** (§6).
 4. **Group identity is unmapped.** We cannot say which of our groups is the conjecture's
    A, B or C; we did not genotype its published marker sets.
@@ -263,7 +282,10 @@ bash scripts/run_all.sh
 
 Genome GRCm39, Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf). Germline filter:
 Ensembl 113 mouse variation catalogue. 8M read pairs per run, first-N reads (not random).
-Negative-control seed 290. Thresholds: QUAL≥30, ≥8 reads in every sample, VAF≥0.20.
+Negative-control seed 290. Filters actually applied: QUAL≥30, biallelic SNVs only, ≥8
+reads in every sample, all A>G/T>C removed, known germline sites subtracted. The
+`MIN_ALT=4` and `MIN_VAF=0.20` values named in `scripts/04_filter_variants.sh` are
+declared and logged but **never applied** — see the correction note in §2.
 All tool versions, parameters and every bug found and fixed are in `logs/`.
 Results from the earlier 10-sample pass are kept in `results/pilot10/` for comparison.
 
@@ -296,13 +318,13 @@ Three questions a lab PI would ask, and which result answers each.
 
 This was a real flaw in the 10-sample version, where the two variables were perfectly
 confounded. We fixed it by adding two tumours from non-anchor studies (§4). Both joined
-group B with the cultured cells (0.40–0.77) and showed zero similarity to the anchors
+group B with the cultured cells (0.39–0.77) and showed zero similarity to the anchors
 (0.00–0.01). Both carry group B's Trp53 G239V.
 
-Supporting evidence: tumour VAF 0.44 vs cultured 0.30 — dilution runs the opposite way to
+Supporting evidence: tumour VAF 0.43 vs cultured 0.28 — dilution runs the opposite way to
 what the confounder requires. And dilution can only make a mutation harder to see; it
-cannot put G260V into all four anchors at VAF 0.60–0.73 while 12 other samples show zero
-alternate reads at 13–296× coverage.
+cannot put G260V into all four anchors at VAF 0.60–0.73 while the other 15 samples, plus
+all three outgroups, show zero alternate reads at 13–296× coverage.
 
 **Residual gap:** we still have no cultured sample known to belong to group A. The full
 2×2 would need one.
@@ -313,11 +335,11 @@ alternate reads at 13–296× coverage.
 
 | Claim | Status |
 |---|---|
-| Not one cell line | **Robust.** Between-group 0.01 vs shuffled max 0.256 |
+| Not one cell line | **Robust.** Between-group 0.01 vs shuffled max 0.183, and equal to outgroup distance (§9) |
 | Three groups exist | **Robust.** Each ~98% group-exclusive, each with its own Trp53 mutation |
 | Group C is real | **Now established.** Predicted from n=1, confirmed by two added samples (0.96, 0.83) |
 | Exactly four groups | **Not addressed.** We see three plus two unplaced |
-| Group B is one lineage | **Uncertain.** Internal range 0.40–0.85 is wide |
+| Group B is one lineage | **Uncertain.** Internal range 0.39–0.85 is wide |
 
 The group C result is the strongest methodological point: we declined to call it a group
 at n=1, predicted what we would see if it were real, sampled specifically to test that,

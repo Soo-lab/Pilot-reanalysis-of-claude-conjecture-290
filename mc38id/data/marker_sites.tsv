@@ -1,0 +1,4 @@
+site_id	gene	chrom	pos	ref	alt	protein_change	group	clonality	note
+trp53_g260v	Trp53	11	69480413	G	T	G260V	A	clonal	Group A only; VAF 0.60-0.73 in carriers; zero alt reads in all non-carriers at 13-296x
+trp53_g239v	Trp53	11	69480028	G	T	G239V	B	clonal	Group B only; VAF 0.82-0.99 in carriers; zero alt reads in all non-carriers at 16-296x
+trp53_r242l	Trp53	11	69480037	G	T	R242L	C	subclonal	Group C only; SUBCLONAL, VAF 0.11-0.28; fell below the 0.20 calling threshold in mc38_2020 (15/139 reads) though its two group-mates carry it above threshold. Weaker evidence than the other two markers.

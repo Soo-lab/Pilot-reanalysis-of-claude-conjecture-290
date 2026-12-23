@@ -1,0 +1,20 @@
+sample_label	run	group	note
+anchor4a	SRR13594944	A	anchors
+anchor4b	SRR13594946	A	anchors
+anchor4c	SRR36390743	A	anchors
+anchor4d	SRR36390741	A	anchors
+mc38_2018	ERR2116114	B	majority
+mc38_2019	SRR8558688	B	majority
+mc38_2021	SRR12885017	B	majority
+mc38_2022	SRR15859466	B	majority
+mc38_2023	SRR25692654	B	majority
+tum_2019	SRR9056977	B	majority
+tum_2020	DRR231103	B	majority
+mc38_2020	SRR11171670	C	2020-line
+sib_2020	SRR11171671	C	2020-line
+mc38_2020b	SRR12464731	C	2020-line
+mc38_2023b	SRR20089842	unplaced	host-immune-dominated (Ptprc 619 CPM); not a fourth group
+mc38_2023c	ERR9660052	unplaced	host-immune-dominated (Ptprc 619 CPM); not a fourth group
+out_B16	SRR36700426	outgroup	B16F10 melanoma, C57BL/6 - excluded from MC38 panels
+out_LLC	SRR15702205	outgroup	LLC1 Lewis lung carcinoma, C57BL/6 - excluded from MC38 panels
+out_CT26	DRR1000053	outgroup	CT26 colon carcinoma, BALB/c - excluded from MC38 panels

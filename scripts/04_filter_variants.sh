@@ -29,14 +29,26 @@ LOG=logs/04_filter_variants.log
 MGP=data/ref/mus_musculus.vcf.gz   # Ensembl 113 mouse variation catalogue, GRCm39, held locally
 
 MIN_QUAL=30       # variant-level confidence
-MIN_ALT=4         # at least this many reads supporting the mutation, in the sample that carries it
-MIN_VAF=0.20      # mutation must be in >=20% of reads there (below that: noise or contamination)
 MIN_DP_ALL=8      # every sample needs >=8 reads at the site, or we cannot say "absent"
+
+# BUG FOUND AND CORRECTED, third wave. This script used to declare MIN_ALT=4 and
+# MIN_VAF=0.20 here and echo them to the log as if they were in force. They never
+# were: no step below ever referenced them. Every result in this repository was
+# produced WITHOUT a per-genotype alt-read or VAF filter, and results/summary.md
+# repeated the false claim until we caught it.
+#
+# We have removed the variables rather than start applying them, because applying
+# them now would silently change every published number -- group C's subclonal
+# Trp53 R242L marker (VAF 0.108-0.280) would be among the first casualties. Per-
+# genotype calls here come from `bcftools call` weighing genotype likelihoods.
+# Adding a VAF filter is a legitimate future change, but it is a change to the
+# analysis and must be re-run and re-reported as one, not slipped in as a fix.
 
 {
   echo "=== start $(date -u +%FT%TZ)"
   echo "bcftools: $(bcftools --version | head -1)"
-  echo "THRESHOLDS min_qual=$MIN_QUAL min_alt_reads=$MIN_ALT min_vaf=$MIN_VAF min_depth_all_samples=$MIN_DP_ALL"
+  echo "THRESHOLDS min_qual=$MIN_QUAL min_depth_all_samples=$MIN_DP_ALL"
+  echo "NOTE no per-genotype alt-read or VAF filter is applied; genotypes are bcftools call's"
   echo "germline:  Ensembl 113 mouse variation (local, GRCm39): $MGP"
   echo "input sites: $(bcftools index -n $IN)"
 } | tee "$LOG"

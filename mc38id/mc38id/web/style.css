@@ -1,0 +1,725 @@
+/* mc38id design system
+   Plain CSS, no imports, no web fonts, no external URLs.
+   Colour tokens mirror tokens.js (TEXT_DARK / TEXT_LIGHT / STATE_COLORS / GROUP_COLORS). */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Palette: light */
+  --c-bg: #f5f6f7;
+  --c-surface: #ffffff;
+  --c-text: #17191c;          /* 17.6:1 on surface, 16.3:1 on bg */
+  --c-text-muted: #4b5058;    /* 8.1:1 on surface */
+  --c-border: #7b8189;        /* 3.9:1 on surface (UI borders >= 3:1) */
+  --c-border-subtle: #d5d9de; /* decorative dividers only, not for control outlines */
+  --c-focus: #0072b2;         /* Okabe-Ito blue, 5.2:1 on surface */
+  --c-link: #0a5a8c;
+  --c-brand-text: #17191c;
+
+  /* Verdict surfaces. Each pairs a text colour with a non-colour cue (glyph + label). */
+  --c-called-bg: #e2f1e9;
+  --c-called-text: #0b4a2a;
+  --c-called-edge: #00704f;
+  --c-refused-bg: #eceef2;
+  --c-refused-text: #232830;
+  --c-refused-edge: #4b5058;
+  --c-warning-bg: #fff1c2;
+  --c-warning-text: #5a3b00;
+  --c-warning-edge: #8a5a00;
+
+  /* Evidence states (used with STATE_COLORS, STATE_GLYPHS in tokens.js) */
+  --c-state-present: #0072b2;
+  --c-state-absent: #4b5058;
+  --c-state-trace: #8a5a00;
+  --c-state-not-covered: #767676;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-xs: 0.8125rem;   /* 13px, captions and legend only */
+  --fs-sm: 0.9375rem;   /* 15px */
+  --fs-base: 1rem;      /* 16px body */
+  --fs-lg: 1.25rem;     /* 20px panel titles */
+  --fs-xl: 1.625rem;    /* 26px verdict group */
+  --fs-h1: 1.875rem;
+  --lh-body: 1.5;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+
+  /* Spacing scale (4px base) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+
+  /* Shape and layout */
+  --radius: 6px;
+  --radius-sm: 3px;
+  --content-max: 1280px;
+  --target-min: 24px;   /* minimum click target (WCAG 2.5.8) */
+  --ring: 3px solid var(--c-focus);
+  --ring-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #111417;
+    --c-surface: #1a1e23;
+    --c-text: #e9ecef;          /* 14.1:1 on surface */
+    --c-text-muted: #b4bcc5;    /* 8.7:1 on surface */
+    --c-border: #7d8790;        /* 4.6:1 on surface */
+    --c-border-subtle: #2f353d;
+    --c-focus: #56b4e9;         /* Okabe-Ito sky blue, 7.3:1 on surface */
+    --c-link: #8fd0f5;
+    --c-brand-text: #e9ecef;
+
+    --c-called-bg: #12352a;
+    --c-called-text: #c9f0dc;
+    --c-called-edge: #3fbf8f;
+    --c-refused-bg: #2a2e36;
+    --c-refused-text: #e0e4ea;
+    --c-refused-edge: #b4bcc5;
+    --c-warning-bg: #3d2f0a;
+    --c-warning-text: #ffe9a8;
+    --c-warning-edge: #e69f00;
+
+    /* Evidence-state glyphs on dark surface: light-mode hexes fail 3:1 here, so reuse dark tokens. */
+    --c-state-present: var(--c-focus);        /* 7.3:1 on surface */
+    --c-state-absent: var(--c-text-muted);    /* 8.7:1 on surface */
+    --c-state-trace: var(--c-warning-edge);   /* 7.4:1 on surface */
+    --c-state-not-covered: var(--c-border);   /* 4.6:1 on surface */
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 var(--sp-3);
+  max-width: 70ch;
+}
+
+a {
+  color: var(--c-link);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Numbers: monospace, tabular, never wrap */
+.num,
+code,
+kbd,
+samp,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Visually hidden, still read by screen readers (for chart tables and labels) */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: first focusable element, shows on focus */
+.skip-link {
+  position: absolute;
+  left: var(--sp-3);
+  top: var(--sp-2);
+  z-index: 10;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-surface);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- 3. Focus (every interactive element) ---------- */
+:focus {
+  outline: none;
+}
+:focus-visible,
+.app-nav a:focus-visible,
+.btn:focus-visible,
+.field-input:focus-visible,
+.heatmap-cell:focus-visible,
+.chart [tabindex]:focus-visible,
+.chart-legend button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* ---------- 4. Layout ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border-subtle);
+  padding: var(--sp-3) var(--sp-4);
+}
+.app-header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.app-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--c-brand-text);
+  margin: 0;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.app-nav a,
+.app-nav button {
+  display: inline-flex;
+  font: inherit;
+  background: var(--c-surface);
+  cursor: pointer;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-text);
+  text-decoration: none;
+}
+.app-nav a[aria-current="page"],
+.app-nav button[aria-current="page"] {
+  background: var(--c-text);
+  color: var(--c-surface);
+  border-color: var(--c-text);
+  font-weight: var(--fw-semibold);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
+
+.panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-subtle);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  min-width: 0; /* let grid children shrink; keeps wide tables scrolling */
+}
+.panel-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  margin: 0 0 var(--sp-4);
+}
+
+/* Two-column layout at desktop: verdict beside evidence */
+@media (min-width: 1100px) {
+  .app-main--split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* ---------- 5. Verdict ----------
+   Hierarchy: verdict > confidence > reasons > raw numbers.
+   Refusal is a complete, correct answer: same visual weight as a call. */
+.verdict {
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  color: var(--c-text);
+  display: grid;
+  gap: var(--sp-3);
+}
+.verdict::before {
+  /* Text label carries the meaning; glyph is a non-colour cue. */
+  content: attr(data-status-glyph);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+.verdict--called {
+  background: var(--c-called-bg);
+  color: var(--c-called-text);
+  border-color: var(--c-called-edge);
+}
+.verdict--refused {
+  background: var(--c-refused-bg);
+  color: var(--c-refused-text);
+  border-color: var(--c-refused-edge);
+  border-style: dashed;
+}
+.verdict--warning {
+  background: var(--c-warning-bg);
+  color: var(--c-warning-text);
+  border-color: var(--c-warning-edge);
+}
+
+.verdict-group {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  margin: 0;
+}
+.verdict-group small {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: inherit;
+  margin-top: var(--sp-1);
+}
+.verdict-confidence {
+  font-size: var(--fs-base);
+  margin: 0;
+}
+.verdict-confidence .num {
+  font-weight: var(--fw-semibold);
+}
+.verdict-reasons {
+  margin: 0;
+  padding-left: 1.25em;
+}
+.verdict-reasons li + li {
+  margin-top: var(--sp-1);
+}
+
+/* ---------- 6. Evidence tables ---------- */
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  display: block;        /* block so the wrapper scrolls on narrow phones */
+  overflow-x: auto;
+}
+.evidence-table caption {
+  text-align: left;
+  color: var(--c-text-muted);
+  padding-bottom: var(--sp-2);
+  caption-side: top;
+}
+.evidence-table th,
+.evidence-table td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--c-border-subtle);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.evidence-table thead th {
+  font-weight: var(--fw-semibold);
+  border-bottom: 2px solid var(--c-border);
+}
+.evidence-table .num,
+.evidence-table td.num,
+.evidence-table th.num {
+  text-align: right;       /* numeric columns right-aligned, tabular figures */
+}
+
+.caveat {
+  display: block;
+  margin-top: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 4px solid var(--c-warning-edge);
+  background: var(--c-warning-bg);
+  color: var(--c-warning-text);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+/* Inline note inside tables and panels. No "Caveat:" prefix. */
+.chart-note {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.caveat::before {
+  content: "Caveat: ";
+  font-weight: var(--fw-semibold);
+}
+
+.missing-file {
+  display: block;
+  padding: var(--sp-3);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-muted);
+}
+.missing-file::before {
+  content: "Not available. ";
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+/* ---------- 7. Evidence states (never colour alone: glyph + text) ---------- */
+.state-covered,
+.state-not-covered,
+.state-absent,
+.state-present,
+.state-trace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  white-space: nowrap;
+}
+/* Glyph span (aria-hidden) is emitted in app.js with class "state-glyph". Colour per state comes from the parent class. */
+.state-glyph {
+  display: inline-block;
+  font-family: var(--font-sans);
+  line-height: 1;
+  width: 1em;
+  text-align: center;
+}
+.state-present .state-glyph { color: var(--c-state-present); }
+.state-absent .state-glyph { color: var(--c-state-absent); }
+.state-trace .state-glyph { color: var(--c-state-trace); }
+.state-not-covered .state-glyph { color: var(--c-state-not-covered); }
+
+/* Interactive states still need visible labels: pair glyph with the word in markup */
+
+/* ---------- 8. Charts ---------- */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  font-family: var(--font-sans);
+  color: var(--c-text);
+}
+.chart text {
+  fill: var(--c-text);
+  font-size: 12px;
+}
+.chart .axis-title,
+.chart .chart-caption {
+  fill: var(--c-text-muted);
+}
+.chart line,
+.chart path.axis {
+  stroke: var(--c-border);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.chart-legend .swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+.chart-legend .domain {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.chart-legend button {
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: var(--sp-1) var(--sp-2);
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Tooltip: shown on hover AND focus. Content is also in the <title> and the
+   data table, so nothing is reachable by hover alone. */
+.chart-tooltip {
+  position: static;
+  display: block;
+  margin-top: var(--sp-2);
+  min-height: 1.5em;
+  max-width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-text);
+  color: var(--c-surface);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+.chart-tooltip:empty,
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.heatmap-cell {
+  cursor: pointer;
+  stroke: var(--c-bg);
+  stroke-width: 1px;
+}
+/* Focus ring, two-tone: white 3px stroke on the cell, plus a 1px black halo
+   outside it (drop-shadow). Measured: white vs darkest #440154 15.24:1,
+   black vs lightest #fde725 16.63:1. Overrides the generic [tabindex] outline. */
+.chart .heatmap-cell:focus-visible {
+  outline: none;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000)
+          drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000);
+}
+.chart .heatmap-cell-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  pointer-events: none;
+}
+/* Off-scale (above fixed domain) cell: diagonal hatch (pattern mc38-pat-capped,
+   defined by PATTERN_DEFS in tokens.js), dashed dark outline. Never transparent. */
+.chart .heatmap-cell-capped {
+  fill: url(#mc38-pat-capped);
+  stroke: #000000;
+  stroke-width: 1.5px;
+  stroke-dasharray: 3 2;
+}
+
+/* Germline colour ramp legend (fixed 0 to 10 domain, 10 hard stops = VIRIDIS). */
+.heatmap-legend {
+  margin: var(--sp-2) 0 0;
+  display: grid;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.heatmap-legend-ramp {
+  width: 100%;
+  max-width: 320px;
+  height: 16px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(to right,
+    #440154 0 10%, #482878 10% 20%, #3e4989 20% 30%, #31688e 30% 40%, #26828e 40% 50%,
+    #1f9e89 50% 60%, #35b779 60% 70%, #6ece58 70% 80%, #b5de2b 80% 90%, #fde725 90% 100%);
+}
+.heatmap-legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  max-width: 320px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.heatmap-legend-offscale {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.heatmap-legend-offscale span.swatch {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1px solid #000;
+  background: repeating-linear-gradient(-45deg, #fde725 0 3px, #000 3px 4px);
+}
+
+/* Two heatmaps side by side; stack below 900px */
+.chart-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+@media (max-width: 899px) {
+  .chart-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Chart containers scroll horizontally rather than shrink labels below legibility */
+.chart-frame {
+  position: relative;
+  margin: 0;
+  overflow-x: auto;
+  padding-bottom: var(--sp-1);
+}
+.chart-frame .chart {
+  min-width: 560px;
+}
+
+/* ---------- 9. Forms ---------- */
+.field {
+  display: grid;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-4);
+}
+.field-label {
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+.field-hint {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+.field-input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--sp-2) var(--sp-3);
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+}
+.field-input[aria-invalid="true"] {
+  border-color: var(--c-warning-edge);
+  border-width: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  min-width: var(--target-min);
+  padding: var(--sp-2) var(--sp-4);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn--primary {
+  background: var(--c-text);
+  color: var(--c-surface);
+  border-color: var(--c-text);
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--c-text);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* Busy: keep the label readable; the spinner is decorative and the text says what is happening */
+.btn--busy {
+  cursor: progress;
+}
+.btn--busy::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 10. Motion and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn--busy::before {
+    /* keep a static ring instead of spinning */
+    animation: none;
+    border-right-color: currentColor;
+  }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .app-nav, .skip-link, .chart-legend button { display: none; }
+  .panel, .verdict { border-color: #000; background: #fff; color: #000; }
+}
+
+/* ---------- 11. Responsive ---------- */
+@media (max-width: 899px) {
+  .app-main {
+    padding: var(--sp-4) var(--sp-3) var(--sp-5);
+    gap: var(--sp-4);
+  }
+  .panel,
+  .verdict {
+    padding: var(--sp-4);
+  }
+  .verdict-group {
+    font-size: var(--fs-lg);
+  }
+}
