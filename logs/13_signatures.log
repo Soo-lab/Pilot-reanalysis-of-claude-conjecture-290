@@ -1,0 +1,58 @@
+96-channel profiles built; 0 sites skipped (context unavailable)
+A anchors     401
+B majority    333
+C 2020line    199
+
+fitting 80 channels (16 T>C channels masked out: emptied by our RNA-editing filter)
+
+=== A anchors   (reconstruction cosine similarity 0.986)
+   SBS11       53.8%
+   SBS23       11.9%
+   SBS19        6.9%
+   SBS21        5.4%
+   SBS30        4.2%
+
+=== B majority   (reconstruction cosine similarity 0.814)
+   SBS86       26.6%
+   SBS24       16.7%
+   SBS53        8.4%
+   SBS22a       8.0%
+   SBS50        8.0%
+
+=== C 2020line   (reconstruction cosine similarity 0.940)
+   SBS4        41.2%
+   SBS24       15.8%
+   SBS87        9.6%
+   SBS7a        8.4%
+   SBS39        4.7%
+
+wrote results/figures/signatures_96.png
+96-channel profiles built; 0 sites skipped (context unavailable)
+A anchors     367
+B majority    310
+C 2020line    185
+
+fitting 80 channels (16 T>C channels masked out: emptied by our RNA-editing filter)
+
+=== A anchors   (reconstruction cosine similarity 0.987)
+   SBS11       53.7%
+   SBS23       12.5%
+   SBS19        6.5%
+   SBS21        5.5%
+   SBS84        4.6%
+
+=== B majority   (reconstruction cosine similarity 0.821)
+   SBS86       24.5%
+   SBS24       17.1%
+   SBS50        8.4%
+   SBS53        7.7%
+   SBS22a       7.6%
+
+=== C 2020line   (reconstruction cosine similarity 0.936)
+   SBS4        40.4%
+   SBS24       18.7%
+   SBS87       10.9%
+   SBS7a        8.9%
+   SBS39        4.4%
+
+wrote results/figures/signatures_96.png

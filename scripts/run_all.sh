@@ -12,4 +12,6 @@ python3 scripts/05_hotspots.py
 python3 scripts/06_similarity.py
 python3 scripts/08_adversarial.py
 python3 scripts/09_igv_regions.py
+python3 scripts/13_signatures.py          # COSMIC 96-channel signature fitting
+python3 scripts/14_tree.py                # rooted tree, needs the three outgroup samples
 echo "Done. See results/summary.md"

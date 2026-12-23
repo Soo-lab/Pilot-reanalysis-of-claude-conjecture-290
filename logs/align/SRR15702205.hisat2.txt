@@ -1,0 +1,11 @@
+HISAT2 summary stats:
+	Total pairs: 7987103
+		Aligned concordantly or discordantly 0 time: 115537 (1.45%)
+		Aligned concordantly 1 time: 7266516 (90.98%)
+		Aligned concordantly >1 times: 577953 (7.24%)
+		Aligned discordantly 1 time: 27097 (0.34%)
+	Total unpaired reads: 231074
+		Aligned 0 time: 124482 (53.87%)
+		Aligned 1 time: 95857 (41.48%)
+		Aligned >1 times: 10735 (4.65%)
+	Overall alignment rate: 99.22%

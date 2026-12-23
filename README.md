@@ -4,8 +4,9 @@ Claim under test (https://conjectures.claude.com/c/290): public samples labeled
 "MC38" (mouse colon cancer line) derive from at least four unrelated tumors
 (A, B, C and a rare "fourth tumor" with Apc nonsense mutations).
 
-This is a small teaching pilot (~8-10 public RNA-seq runs, subsampled reads).
-Results are suggestive, not proof.
+This is a small teaching pilot: 16 public RNA-seq runs labelled "MC38" plus 3
+unrelated mouse cancer lines as outgroups, subsampled reads. Results are
+suggestive, not proof.
 
 ## Layout
 - `scripts/` numbered pipeline steps (`00_`, `01_`, ...)
@@ -18,4 +19,5 @@ Results are suggestive, not proof.
 ## Stages
 0 Setup · 1 Concepts · 2 Samples · 3 Alignment · 4 Variant calling + filters ·
 5 Hotspots (Kras/Trp53/Apc) · 6 Similarity heatmap · 7 Negative control ·
-8 Adversarial checks
+8 Adversarial checks · 10 Expression · 11 Apc depth · 12 Germline ·
+13 COSMIC signatures · 14 Rooted tree with outgroups

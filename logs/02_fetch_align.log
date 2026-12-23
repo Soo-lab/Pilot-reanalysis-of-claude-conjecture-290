@@ -193,3 +193,70 @@ skip SRR25692654 (CRAM exists)
 skip SRR20089842 (CRAM exists)
 skip ERR9660052 (CRAM exists)
 === end 2026-12-21T16:56:37Z
+=== start 2026-12-22T00:15:42Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+skip SRR36390741 (CRAM exists)
+skip SRR8558688 (CRAM exists)
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+skip SRR11171671 (CRAM exists)
+skip SRR9056977 (CRAM exists)
+skip DRR231103 (CRAM exists)
+skip SRR12464731 (CRAM exists)
+skip SRR20089842 (CRAM exists)
+skip ERR9660052 (CRAM exists)
+--- SRR36700426 (out_B16, outgroup) 2026-12-22T00:15:43Z
+FAIL SRR36700426: read counts mate1=0 mate2=0 (need >=3000000 and equal)
+--- SRR15702205 (out_LLC, outgroup) 2026-12-22T00:17:40Z
+FAIL SRR15702205: read counts mate1=0 mate2=0 (need >=3000000 and equal)
+--- DRR1000053 (out_CT26, outgroup) 2026-12-22T00:19:36Z
+FAIL DRR1000053: read counts mate1=0 mate2=0 (need >=3000000 and equal)
+=== end 2026-12-22T00:21:33Z
+=== start 2026-12-22T00:59:38Z
+reads_per_run: 8000000 (FIRST N reads of each file, not a random sample)
+hisat2:   /opt/anaconda3/envs/mc38-pilot/bin/hisat2-align-s version 2.2.1
+fastp:    fastp 1.4.0
+samtools: samtools 1.25
+genome:   GRCm39 Ensembl 113 (md5 9abe776b097e85b1fc7208779653ccdf)
+skip SRR13594944 (CRAM exists)
+skip SRR13594946 (CRAM exists)
+skip SRR36390743 (CRAM exists)
+skip SRR36390741 (CRAM exists)
+skip SRR8558688 (CRAM exists)
+skip ERR2116114 (CRAM exists)
+skip SRR11171670 (CRAM exists)
+skip SRR12885017 (CRAM exists)
+skip SRR15859466 (CRAM exists)
+skip SRR25692654 (CRAM exists)
+skip SRR11171671 (CRAM exists)
+skip SRR9056977 (CRAM exists)
+skip DRR231103 (CRAM exists)
+skip SRR12464731 (CRAM exists)
+skip SRR20089842 (CRAM exists)
+skip ERR9660052 (CRAM exists)
+--- SRR36700426 (out_B16, outgroup) 2026-12-22T00:59:38Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.964717 reads_to_aligner=7994474
+    done: 752M, 	Overall alignment rate: 98.95%
+    disk free: 25Gi
+--- SRR15702205 (out_LLC, outgroup) 2026-12-22T01:49:02Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.955111 reads_to_aligner=7987103
+    done: 416M, 	Overall alignment rate: 99.22%
+    disk free: 23Gi
+--- DRR1000053 (out_CT26, outgroup) 2026-12-22T02:25:19Z
+    retrieved mate1=8000000 mate2=8000000 reads
+    q30=0.971799 reads_to_aligner=7644864
+    done: 176M, 	Overall alignment rate: 98.12%
+    disk free: 22Gi
+=== end 2026-12-22T02:51:53Z

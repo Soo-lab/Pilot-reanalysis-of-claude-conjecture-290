@@ -40,3 +40,30 @@ wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results
 real     pairwise Jaccard: median 0.009  max 0.969
 shuffled pairwise Jaccard: median 0.114  max 0.256
 If the real max is not well above the shuffled max, the grouping is not real.
+variants: 1090  samples: 19
+variants carried per sample:
+out_CT26      122
+tum_2020      167
+mc38_2018     145
+mc38_2023c      5
+mc38_2020     162
+sib_2020      169
+mc38_2020b    171
+mc38_2021     131
+anchor4a      297
+anchor4b      298
+out_LLC        53
+mc38_2022     193
+mc38_2023b      9
+mc38_2023     159
+anchor4d      322
+anchor4c      331
+out_B16        71
+mc38_2019     156
+tum_2019      209
+wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/figures/heatmap_real.png
+wrote /Users/sudarshankotlanka/Pilot-reanalysis-of-claude-conjecture-290/results/figures/heatmap_shuffled.png
+
+real     pairwise Jaccard: median 0.010  max 0.970
+shuffled pairwise Jaccard: median 0.077  max 0.183
+If the real max is not well above the shuffled max, the grouping is not real.

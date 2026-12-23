@@ -1,0 +1,54 @@
+Detecting adapter sequence for read1...
+>Nextera_LMP_Read1_External_Adapter | >Illumina Multiplexing Index Sequencing Primer
+GATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+Read1 before filtering:
+total reads: 8000000
+total bases: 1200000000
+Q20 bases: 1171052287(97.5877%)
+Q30 bases: 1145215408(95.4346%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 8000000
+total bases: 1200000000
+Q20 bases: 1170150725(97.5126%)
+Q30 bases: 1146306626(95.5256%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 7644864
+total bases: 1097889907
+Q20 bases: 1079941349(98.3652%)
+Q30 bases: 1067887294(97.2672%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 7644864
+total bases: 1098192623
+Q20 bases: 1081316535(98.4633%)
+Q30 bases: 1066263730(97.0926%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 15289728
+reads failed due to low quality: 147996
+reads failed due to too many N: 2638
+reads failed due to too short: 559612
+reads failed due to adapter dimer: 26
+reads with adapter trimmed: 4229058
+bases trimmed due to adapters: 140409238
+
+Duplication rate: 22.9121%
+
+Insert size peak (evaluated by paired-end reads): 160
+
+JSON report: logs/align/DRR1000053.fastp.json
+HTML report: logs/align/DRR1000053.fastp.html
+
+fastp -i data/fastq/DRR1000053_1.fq -I data/fastq/DRR1000053_2.fq -o data/fastq/DRR1000053_1.t.fq -O data/fastq/DRR1000053_2.t.fq --detect_adapter_for_pe -w 8 -j logs/align/DRR1000053.fastp.json -h logs/align/DRR1000053.fastp.html 
+fastp v1.4.0, time used: 16 seconds

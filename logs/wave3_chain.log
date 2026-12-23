@@ -1,0 +1,81 @@
+=== start 2026-12-23T02:04:02Z
+samples:  19
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+bcftools: bcftools 1.25
+genome:   GRCm39 Ensembl 113
+THRESHOLDS min_base_quality=20 min_mapping_quality=20 max_depth=2000
+mode:     joint calling across all samples
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+raw variant sites: 794048
+=== end 2026-12-23T16:58:02Z
+=== start 2026-12-23T16:58:02Z
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+bcftools: bcftools 1.25
+THRESHOLDS min_qual=30 min_alt_reads=4 min_vaf=0.20 min_depth_all_samples=8
+germline:  Ensembl 113 mouse variation (local, GRCm39): data/ref/mus_musculus.vcf.gz
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+input sites: 794048
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+after quality+depth: 2859
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+after RNA-edit removal: 2124 (dropped 735 A>G/T>C sites)
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+querying germline catalogue for 2124 positions (local catalogue, GRCm39)
+germline sites matched in MGP: 1069
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+FINAL somatic candidate sites: 1090
+=== end 2026-12-23T16:58:04Z
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+sites: 1090  samples: 19
+variants carried:
+  out_CT26     122
+  tum_2020     167
+  mc38_2018    145
+  mc38_2023c   5
+  mc38_2020    162
+  sib_2020     169
+  mc38_2020b   171
+  mc38_2021    131
+  anchor4a     297
+  anchor4b     298
+  out_LLC      53
+  mc38_2022    193
+  mc38_2023b   9
+  mc38_2023    159
+  anchor4d     322
+  anchor4c     331
+  out_B16      71
+  mc38_2019    156
+  tum_2019     209
+
+=== mean Jaccard sharing between groups ===
+            A anchors  B majority  C 2020line  unplaced  OUTGROUP
+A anchors      0.8828      0.0053      0.0057    0.0091    0.0075
+B majority     0.0053      0.5763      0.0073    0.0163    0.0113
+C 2020line     0.0057      0.0073      0.8787    0.0165    0.0111
+unplaced       0.0091      0.0163      0.0165    0.4000    0.0405
+OUTGROUP       0.0075      0.0113      0.0111    0.0405    0.0176
+
+=== THE KEY TEST ===
+  A anchors vs B majority  : 0.0053
+  A anchors vs C 2020line  : 0.0057
+  B majority vs C 2020line  : 0.0073
+  A anchors vs OUTGROUP   : 0.0075
+  B majority vs OUTGROUP   : 0.0113
+  C 2020line vs OUTGROUP   : 0.0111
+
+If the MC38-vs-MC38 numbers are not clearly higher than MC38-vs-outgroup,
+then samples sharing the name are as unrelated as unrelated cancer lines.
+
+wrote results/figures/tree.png
+WAVE3_CHAIN_DONE
